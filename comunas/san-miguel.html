@@ -310,6 +310,7 @@
             <label class="vf__opt"><input type="radio" name="necesidad" value="Revisión preventiva"><span class="vf__opt-t">Revisión preventiva</span><span class="vf__opt-d">Antes de las lluvias, para planificar la mantención</span></label>
             <label class="vf__opt"><input type="radio" name="necesidad" value="Daños después de una lluvia"><span class="vf__opt-t">Daños después de una lluvia</span><span class="vf__opt-d">Filtraciones, anegamientos o agua en subterráneos</span></label>
             <label class="vf__opt"><input type="radio" name="necesidad" value="Recepción de obra o postventa"><span class="vf__opt-t">Recepción de obra o postventa</span><span class="vf__opt-d">Revisar el sistema antes de recibir o durante la garantía</span></label>
+            <label class="vf__opt"><input type="radio" name="necesidad" value="Otra red o caso especial"><span class="vf__opt-t">Otra red o caso especial</span><span class="vf__opt-d">Agua potable, decantación u otras tuberías</span></label>
             <label class="vf__opt"><input type="radio" name="necesidad" value="No estoy seguro"><span class="vf__opt-t">No estoy seguro</span><span class="vf__opt-d">Cuéntenos qué ve y le ayudamos a definirlo</span></label>
           </div>
           <p class="vf__error" id="vf-err-necesidad" hidden>Elija una opción para continuar.</p>
@@ -342,6 +343,11 @@
               <label class="vf__marca"><input type="radio" name="etapa" value="Postventa"><span>Postventa</span></label>
             </div>
           </fieldset>
+          <div class="vf__sub" data-para="Otra red o caso especial" hidden>
+            <p>Para redes de agua potable, cámaras de proceso o proyectos especiales, revisamos la factibilidad técnica según diámetro y accesos.</p>
+            <button type="button" class="vf__fotos" data-whatsapp data-placement="formulario_especial" data-message="Hola, tengo una consulta por una inspección de tuberías especial (no es aguas lluvias). Quisiera consultar factibilidad técnica.">Consultar factibilidad por WhatsApp</button>
+            <p class="vf__opc">O continúe el formulario para dejarnos sus datos.</p>
+          </div>
           <div class="vf__sub" data-para="No estoy seguro" hidden>
             <p>Envíenos fotos o un video corto de lo que ve (la mancha, el embudo, la bajada o el sumidero) e intentaremos orientarle sobre qué revisar.</p>
             <button type="button" class="vf__fotos" data-whatsapp data-placement="formulario_fotos" data-message="Hola, no sé bien qué necesito revisar. Les envío fotos de lo que está pasando.">Enviar fotos por WhatsApp</button>
@@ -368,35 +374,8 @@
             </div>
             <div class="vf__campo">
               <label for="comuna">Comuna</label>
-              <select id="comuna" name="comuna" required aria-describedby="vf-err-comuna">
-                <option value="">Seleccione su comuna</option>
-                <optgroup label="Región Metropolitana">
-                  <option>Cerrillos</option><option>Cerro Navia</option><option>Colina</option>
-                  <option>Conchalí</option><option>El Bosque</option><option>Estación Central</option>
-                  <option>Huechuraba</option><option>Independencia</option><option>La Cisterna</option>
-                  <option>La Florida</option><option>La Granja</option><option>La Pintana</option>
-                  <option>La Reina</option><option>Las Condes</option><option>Lo Barnechea</option>
-                  <option>Lo Espejo</option><option>Lo Prado</option><option>Macul</option>
-                  <option>Maipú</option><option>Ñuñoa</option><option>Pedro Aguirre Cerda</option>
-                  <option>Peñalolén</option><option>Providencia</option><option>Pudahuel</option>
-                  <option>Quilicura</option><option>Quinta Normal</option><option>Recoleta</option>
-                  <option>Renca</option><option>San Bernardo</option><option>San Joaquín</option>
-                  <option>San Miguel</option><option>San Ramón</option><option>Santiago</option>
-                  <option>Vitacura</option><option>Puente Alto</option><option>Buin</option>
-                  <option>Paine</option><option>Peñaflor</option><option>Talagante</option>
-                </optgroup>
-                <optgroup label="V Región">
-                  <option>Valparaíso</option><option>Viña del Mar</option><option>Quilpué</option>
-                  <option>Villa Alemana</option><option>Concón</option><option>Limache</option>
-                  <option>Quillota</option><option>San Antonio</option>
-                </optgroup>
-                <optgroup label="VI Región">
-                  <option>Rancagua</option><option>Machalí</option><option>San Fernando</option>
-                  <option>Rengo</option><option>Graneros</option>
-                </optgroup>
-                <option value="Otra">Otra comuna</option>
-              </select>
-              <p class="vf__error" id="vf-err-comuna" hidden>Elija la comuna.</p>
+              <input type="text" id="comuna" name="comuna" placeholder="Ej.: Las Condes, Santiago, Viña, Rancagua..." required autocomplete="address-level2" aria-describedby="vf-err-comuna">
+              <p class="vf__error" id="vf-err-comuna" hidden>Escriba su comuna.</p>
             </div>
             <div class="vf__campo">
               <label for="plazo">¿Para cuándo? <span class="vf__opc">(opcional)</span></label>

@@ -45,10 +45,15 @@ ICON_VISITA = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 2
                'stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>')
 ICON_TEL = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>')
 
-# Menú corto: las páginas de cada servicio y las comunas están en el pie
+# Menú corto: las páginas de cada servicio y las comunas están en el pie.
+# NAV es el de las páginas sin formulario (blog, legales, 404, gracias). La portada y las páginas
+# con formulario (servicios y comunas) llevan anclas a sus propias secciones.
 NAV = [("Cómo funciona", "index.html#proceso", None),
        ("Precio", "index.html#precio", None),
        ("Blog", "blog/index.html", "blog/")]
+NAV_INICIO = [("Qué revisamos", "#servicios"), ("Cómo funciona", "#proceso"),
+              ("Caso real", "#caso"), ("Preguntas", "#faq")]
+NAV_CON_FORMULARIO = [("Qué revisamos", "#deteccion"), ("Cómo funciona", "#proceso"), ("Preguntas", "#faq")]
 
 
 def prefix_for(rel):
@@ -58,7 +63,11 @@ def prefix_for(rel):
 def header(rel, has_form):
     p = prefix_for(rel)
     links = []
-    for label, href, match in NAV:
+    propias = NAV_INICIO if rel == "index.html" else NAV_CON_FORMULARIO if has_form else None
+    if propias:
+        links = [f'      <a class="site-header__nav-link" href="{h}">{t}</a>' for t, h in propias]
+        links.append(f'      <a class="site-header__nav-link" href="{p}blog/index.html">Blog</a>')
+    for label, href, match in ([] if propias else NAV):
         cur = match and (rel == match or (match.endswith("/") and rel.startswith(match)))
         # Las anclas del inicio (#proceso, #precio) existen también en las páginas con formulario
         en_pagina = href.startswith("index.html#") and (rel == "index.html" or has_form)
@@ -68,7 +77,8 @@ def header(rel, has_form):
     cta = "#formulario" if has_form else p + "index.html#formulario"
     return (f'<header class="site-header" data-header>\n'
             f'  <div class="site-header__inner container container--wide">\n'
-            f'    <a class="site-header__logo" href="{p}index.html">\n'
+            + (f'    <a class="site-header__logo" href="/" aria-label="Visión Inspección - Inicio">\n' if rel == "index.html"
+               else f'    <a class="site-header__logo" href="{p}index.html">\n') +
             f'      <img alt="Visión Inspección" class="brand-logo" src="{p}assets/logo-sin-fondo.png" width="216" height="40"/>\n'
             f'    </a>\n'
             f'    <nav class="site-header__nav" id="mobileNav" aria-label="Navegación principal">\n'
@@ -87,11 +97,14 @@ def header(rel, has_form):
 def footer(rel):
     p = prefix_for(rel)
     comunas = ", ".join(f'<a href="{p}comunas/{slug}.html">{name}</a>' for slug, name in COMUNAS)
+    # La portada enlaza a "/" y nombra el servicio en general; las demás páginas, a index.html
+    inicio = "/" if rel == "index.html" else f"{p}index.html"
+    servicio = "Videoinspección de tuberías y redes" if rel == "index.html" else "Videoinspección de aguas lluvias"
     return f'''<footer class="site-footer">
   <div class="container container--wide">
     <div class="site-footer__grid">
       <div>
-        <a href="{p}index.html" aria-label="Inicio">
+        <a href="{inicio}" aria-label="Inicio">
           <img alt="Visión Inspección" src="{p}assets/logo-sin-fondo.png" width="238" height="44" style="height: 44px; width: auto; max-width: 100%;"/>
         </a>
         <p class="site-footer__about">Videoinspección de aguas lluvias en Santiago, la V y la VI Región: bajadas, drenes, cámaras decantadoras y sumideros. Vemos el problema antes de romper.</p>
@@ -99,7 +112,7 @@ def footer(rel):
       <div>
         <h2 class="site-footer__title">Servicios</h2>
         <ul class="site-footer__list">
-          <li><a href="{p}index.html">Videoinspección de aguas lluvias</a></li>
+          <li><a href="{inicio}">{servicio}</a></li>
           <li><a href="{p}empresas.html">Edificios y condominios</a></li>
           <li><a href="{p}constructoras.html">Constructoras e inmobiliarias</a></li>
           <li><a href="{p}danos-por-temporal.html">Daños por temporal</a></li>
@@ -372,7 +385,7 @@ COMMON_FAQ = [
     ("¿Qué necesitan para la visita?", "Acceso a la cubierta, los embudos, los registros, los sumideros o las cámaras que haya que revisar, y coordinación con la conserjería si es un edificio."),
     ("¿Qué documento emiten?", "Por ahora emitimos boleta de honorarios."),
     ("¿En qué comunas trabajan?", "En toda la Región Metropolitana, la V Región y la VI Región. Escríbanos su comuna y confirmamos disponibilidad."),
-    ("¿Qué sistemas revisan?", "Solo sistemas de aguas lluvias: canaletas y embudos, bajadas, cámaras decantadoras, drenes, sumideros y las tuberías que los conectan. Si su caso es de otro tipo, se lo decimos antes de agendar."),
+    ("¿Qué sistemas revisan?", "Nos especializamos en sistemas de aguas lluvias (bajadas, drenes, cámaras decantadoras y sumideros). Para otras redes —como agua potable, cámaras de proceso o requerimientos especiales— evaluamos la factibilidad técnica caso a caso según el diámetro y los accesos antes de agendar."),
 ]
 
 
