@@ -444,6 +444,11 @@ main .vf-sec__head a, main .vf-sec__head a:hover { color: #fff; }
   .vf-sec { gap: 20px; padding-inline: 16px; }
   .vf { padding: 20px 16px; }
   .vf__opts, .vf__campos, .vf__marcas { grid-template-columns: minmax(0, 1fr); }
+  /* En celular cada opción es una fila completa que se puede tocar (mín. 44 px), separada de la siguiente */
+  .vf__marcas { gap: 8px; }
+  .vf__marca { align-items: center; min-height: 48px; padding: 12px 14px; background: var(--m-papel); border: 1px solid var(--m-borde); border-radius: 6px; }
+  .vf__marca input { margin-top: 0; }
+  .vf__marca:has(input:checked) { border-color: var(--m-azul); background: var(--m-tinte); }
   .vf__q { font-size: 18px; }
 }
 

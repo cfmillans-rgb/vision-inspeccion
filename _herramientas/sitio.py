@@ -22,7 +22,7 @@ WA = "56959492372"
 TEL = "+56959492372"
 TEL_VISIBLE = "+56 9 5949 2372"
 EMAIL = "hola@visioninspeccion.cl"
-CSS_VER = "17"
+CSS_VER = "18"
 JS_VER = "13"
 OG_IMG = "https://visioninspeccion.cl/assets/og-aguas-lluvias.png"  # 1200 x 630
 
@@ -325,13 +325,28 @@ def faq_schema(items):
         for q, a in items]}, ensure_ascii=False, indent=2)
 
 
-def business_schema(area):
+# Un solo negocio en todo el sitio: la portada lo describe completo (index.html) y las demás
+# páginas lo citan con el mismo @id, para que Google entienda que es la misma empresa.
+NEGOCIO_ID = "https://visioninspeccion.cl/#negocio"
+DESC_SERVICIO = "Videoinspección de sistemas de aguas lluvias: bajadas, drenes, cámaras decantadoras y sumideros. Informe técnico con fotos y video."
+
+
+def proveedor():
+    return {"@type": "LocalBusiness", "@id": NEGOCIO_ID, "name": "Visión Inspección",
+            "url": "https://visioninspeccion.cl/", "telephone": TEL, "email": EMAIL,
+            "image": "https://visioninspeccion.cl/assets/logo-con-foto.png", "priceRange": "$$",
+            "address": {"@type": "PostalAddress", "addressLocality": "Santiago",
+                        "addressRegion": "Región Metropolitana", "addressCountry": "CL"}}
+
+
+def business_schema(area, nombre="Videoinspección de aguas lluvias", url="https://visioninspeccion.cl/"):
+    """Páginas de servicio y de comuna: el servicio, dónde se presta y quién lo presta."""
     return json.dumps({
-        "@context": "https://schema.org", "@type": "LocalBusiness", "name": "Visión Inspección",
-        "url": "https://visioninspeccion.cl/", "email": EMAIL, "telephone": TEL,
-        "areaServed": area, "image": "https://visioninspeccion.cl/assets/logo-con-foto.png",
-        "description": "Videoinspección de sistemas de aguas lluvias: bajadas, drenes, cámaras decantadoras y sumideros. Informe técnico con fotos y video.",
-        "address": {"@type": "PostalAddress", "addressLocality": "Santiago", "addressRegion": "Región Metropolitana", "addressCountry": "CL"},
+        "@context": "https://schema.org", "@type": "Service", "name": nombre,
+        "serviceType": "Videoinspección de aguas lluvias", "url": url,
+        "description": DESC_SERVICIO, "areaServed": area, "provider": proveedor(),
+        "offers": {"@type": "Offer", "name": "Visita técnica", "price": "35000", "priceCurrency": "CLP",
+                   "description": "Se descuenta completo del valor de la inspección si la contrata."},
         }, ensure_ascii=False, indent=2)
 
 
@@ -523,7 +538,7 @@ def landing(rel, d):
     intro = f'      <p class="ed-sec__intro">{d["intro"]}</p>\n' if d.get("intro") else ""
     extra = "\n\n".join(ed_section(x["id"], x["title"], x.get("sub"), items_html(x["items"]) + nota(x.get("nota")))
                         for x in d.get("extra", []))
-    schema = d.get("schema") or business_schema(d["area"])
+    schema = d.get("schema") or business_schema(d["area"], d.get("servicio", "Videoinspección de aguas lluvias"), url)
     secciones = [
         ed_section("deteccion", d["revisamos_titulo"], d.get("revisamos_sub"),
                    intro + (recorrido_html if d.get("recorrido") else items_html)(d["revisamos"]) + nota(d.get("nota_revisamos"))),
@@ -672,9 +687,9 @@ CONSTRUCTORAS = dict(
     schema=json.dumps({"@context": "https://schema.org", "@type": "Service",
                        "name": "Inspección de aguas lluvias para constructoras e inmobiliarias",
                        "description": "Videoinspección de bajadas de aguas lluvias, drenes, cámaras decantadoras y sumideros para recepción de obra, pre-entrega y postventa.",
-                       "provider": {"@type": "LocalBusiness", "name": "Visión Inspección", "url": "https://visioninspeccion.cl/",
-                                    "email": EMAIL, "areaServed": "Santiago, Chile", "image": "https://visioninspeccion.cl/assets/logo-con-foto.png"},
-                       "areaServed": {"@type": "Place", "name": "Región Metropolitana, V Región, VI Región"}},
+                       "url": "https://visioninspeccion.cl/constructoras.html",
+                       "provider": proveedor(),
+                       "areaServed": "Región Metropolitana, V Región y VI Región, Chile"},
                       ensure_ascii=False, indent=2),
     h1_full="Aguas lluvias documentadas antes, durante y después de la obra",
     hero_desc=["Revisamos con cámara bajadas, drenes, cámaras decantadoras y sumideros, y entregamos un informe técnico con video para la recepción de obra, el respaldo ante propietarios y la gestión de postventa."],
@@ -755,6 +770,7 @@ def comuna_data(slug, name):
         title=f"Videoinspección de aguas lluvias en {name} | Visión Inspección",
         meta=f"Inspección con cámara de bajadas de aguas lluvias, drenes y sumideros en {name}. {angle} Informe con fotos y video.",
         area=f"{name}, Región Metropolitana, Chile",
+        servicio=f"Videoinspección de aguas lluvias en {name}",
         tag=f"Aguas lluvias en {name}",
         h1_full=f"Videoinspección de aguas lluvias en {name}, con cámara y sin romper",
         hero_desc=[p1, p2],
