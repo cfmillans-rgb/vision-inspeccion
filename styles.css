@@ -125,6 +125,14 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
   .ed-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .ed-hero__visual { max-width: 560px; }
 }
+/* Celular: la barra fija de abajo ya tiene "Llamar", así que el inicio deja un solo botón
+   y el precio de la visita sube antes del botón */
+@media (max-width: 768px) {
+  .ed-hero [data-call][data-placement="hero"] { display: none; }
+  .ed-hero__text { display: flex; flex-direction: column; }
+  .ed-hero__actions { order: 1; margin-top: 20px; }
+  .ed-hero__note { margin-top: 16px; }
+}
 @media (max-width: 640px) {
   .ed-hero { padding: calc(var(--header-height) + 36px) 0 0; }
   .ed-hero__lead { font-size: 17px; }
@@ -605,17 +613,19 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
 .consent[hidden] { display: none; }
 .consent__actions { display: flex; gap: 12px; }
 .consent__actions .btn { flex: 1; padding: 10px 16px; }
-.consent { position: fixed; left: 16px; bottom: 16px; z-index: 1500; max-width: 460px; padding: 20px; border-radius: var(--radius-card); background: #fff; color: var(--m-texto); border: 1px solid var(--m-linea); box-shadow: 0 8px 28px rgba(11, 26, 46, 0.14); }
-.consent__title { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--m-tinta); }
-.consent__text { font-size: 14px; line-height: 1.6; margin-bottom: 16px; color: var(--m-texto); }
+/* Barra delgada al pie: no tapa los botones del inicio */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 12px 24px; background: #fff; color: var(--m-texto); border-top: 1px solid var(--m-linea); box-shadow: 0 -6px 20px rgba(11, 26, 46, 0.10); }
+.consent__title { display: none; }
+.consent__text { max-width: 70ch; margin: 0; font-size: 14px; line-height: 1.5; color: var(--m-texto); }
+.consent__actions { flex: none; }
+.consent__actions .btn { min-height: 40px; padding: 8px 18px; }
 .consent__text a { text-decoration: underline; text-underline-offset: 3px; color: var(--m-azul); }
 .consent .btn--secondary { color: var(--m-tinta); }
 .consent .btn--primary { background: var(--m-azul); color: #fff; }
 .consent .btn--primary:hover { background: var(--m-azul-osc); }
 @media (max-width: 768px) {
-  .consent { left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); max-width: none; padding: 14px 16px; }
-  .consent__title { display: none; }
-  .consent__text { font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
+  .consent { flex-direction: column; align-items: stretch; gap: 10px; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); padding: 12px 16px; }
+  .consent__text { font-size: 13px; }
   .consent__actions .btn { padding: 9px 12px; font-size: 14px; }
 }
 

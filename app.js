@@ -98,7 +98,10 @@ function initConsentBanner() {
   document.querySelectorAll("[data-consent-open]").forEach(el => {
     el.addEventListener("click", e => { e.preventDefault(); bar.hidden = false; });
   });
-  if (!readConsent()) bar.hidden = false;
+  // Solo hay algo que consentir si la visita trae datos de campaña (utm, gclid o fbclid):
+  // al resto no se le muestra el aviso. Siempre se puede abrir desde "Preferencias de cookies".
+  const traeCampana = Object.keys(pick(getQueryParams(), UTM_FIELDS)).length > 0;
+  if (!readConsent() && traeCampana) bar.hidden = false;
 }
 
 /* ---------- WhatsApp builder ---------- */
