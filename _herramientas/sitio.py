@@ -317,9 +317,10 @@ ESQUEMA_SVG = _esquema_svg()
 
 # Equipo y respaldo, al pie del inicio de la portada y de las páginas de servicio
 HERO_DATOS = ('<ul class="ed-hero__datos">\n'
-              + "".join(f'      <li>{x}</li>\n' for x in ("Cámara HD 1080p sumergible",
-                                                         "30 m de cable con marcas de distancia",
-                                                         "Informe elaborado por un ingeniero en construcción"))
+              + "".join(f'      <li>{x}</li>\n' for x in ("12 años en construcción",
+                                                         "Cámara HD 1080p con 30 m de cable",
+                                                         "Informe elaborado por un ingeniero en construcción",
+                                                         "Región Metropolitana, V y VI Región"))
               + '    </ul>')
 
 

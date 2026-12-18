@@ -118,13 +118,16 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 .ed-hero .ed-btn--line { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
 .ed-hero .ed-btn--line:hover { border-color: #fff; }
 .ed-hero .ed-link, .ed-hero .ed-link:hover { color: #fff; }
-.ed-hero__datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 64px; border-top: 1px solid var(--m-linea-azul); }
+.ed-hero__datos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border-top: 1px solid var(--m-linea-azul); }
 .ed-hero__datos li { padding: 20px 24px 28px 0; font-size: 15px; line-height: 1.45; color: var(--m-claro); }
 .ed-hero__datos li + li { padding-left: 24px; border-left: 1px solid var(--m-linea-azul); }
 .ed-hero + .ed-sec { border-top: 0; }
 @media (max-width: 1024px) {
   .ed-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .ed-hero__visual { max-width: 560px; }
+  .ed-hero__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-hero__datos li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .ed-hero__datos li:nth-child(n+3) { border-top: 1px solid var(--m-linea-azul); }
 }
 /* Celular: la barra fija de abajo ya tiene "Llamar", así que el inicio deja un solo botón
    y el precio de la visita sube antes del botón */
@@ -215,6 +218,16 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 .ed-sec--banda { --c-fondo: var(--m-banda); --c-titulo: #fff; --c-texto: #E2EDEE; --c-suave: #B8DCDB; --c-linea: rgba(255, 255, 255, 0.2); --c-acento: #A5E6E3; --c-verde: #8FE3A6; --c-agua: #A5E6E3; --c-agua-halo: rgba(165, 230, 227, 0.25); --c-tubo: rgba(255, 255, 255, 0.16); --c-enlace: #fff; --c-foco: #fff; }
 .ed-sec--oscuro, .ed-sec--banda { background: var(--c-fondo); color: var(--c-texto); border-top: 0; }
 .ed-sec--blanco { background: var(--m-papel); border-top: 0; }
+.ed-sec--gris { background: var(--m-gris); border-top: 0; }
+/* Tarjetas por tipo de cliente (portada) */
+.ed-clientes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.ed-cliente { display: flex; flex-direction: column; height: 100%; padding: 24px; background: var(--m-papel); border: 1px solid var(--m-linea); border-radius: var(--radius-card); color: var(--m-texto); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.ed-cliente:hover { border-color: var(--m-azul); box-shadow: 0 8px 24px rgba(11, 26, 46, 0.08); }
+.ed-cliente:focus-visible { outline: 2px solid var(--m-azul); outline-offset: 2px; }
+.ed-cliente__t { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--m-tinta); }
+.ed-cliente__d { margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+.ed-cliente__mas { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--m-azul); }
+@media (max-width: 860px) { .ed-clientes { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Qué revisamos: la cámara baja por una tubería al avanzar la página ----------
    app.js mide los puntos, ajusta el largo del tubo (--ini, --largo) y mueve la cámara (--y, --agua).
