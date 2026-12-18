@@ -9,7 +9,7 @@
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/inter-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 
 /* ---------- Variables de la marca ---------- */
-:root { --radius-card: 8px; --radius-btn: 6px; --container-max: 1120px; --container-wide: 1280px; --header-height: 72px; --section-padding: 120px; --font-heading: "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif; --m-papel: #FFFFFF; --m-gris: #F3F5F8; --m-tinta: #0B1A2E; --m-texto: #3A3E57; --m-suave: #5F6478; --m-linea: #DADDE4; --m-borde: #B9BECB; --m-azul: #1068B0; --m-azul-osc: #0B5394; --m-agua: #1098D8; --m-tinte: #EDF3FA; --m-error: #B42318; --m-claro: #D4DCE7; --m-claro-suave: #B3BFD0; --m-linea-azul: rgba(255, 255, 255, 0.14); --m-tinta-clara: #16304F; --m-banda: #0A6266; --m-verde: #1C7D3E; --m-verde-logo: #39B65A; }
+:root { --radius-card: 8px; --radius-btn: 6px; --container-max: 1120px; --container-wide: 1280px; --header-height: 72px; --section-padding: 120px; --font-heading: "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif; --m-papel: #FFFFFF; --m-gris: #F3F5F8; --m-tinta: #0B1A2E; --m-texto: #3A3E57; --m-suave: #5F6478; --m-linea: #DADDE4; --m-borde: #B9BECB; --m-azul: #1068B0; --m-azul-osc: #0B5394; --m-agua: #1098D8; --m-tinte: #EDF3FA; --m-error: #B42318; --m-claro: #D4DCE7; --m-claro-suave: #B3BFD0; --m-linea-azul: rgba(255, 255, 255, 0.14); --m-tinta-clara: #16304F; --m-banda: #0A6266; --m-verde: #1C7D3E; --m-verde-logo: #39B65A; --m-celeste: #4FB3E8; --m-control: #8A90A2; --m-foto-fondo: #0E1016; --m-hueco: #03070E; --m-visor: #0B101D; --m-visor-barra: #141B30; --m-visor-pantalla: #0A0D18; --m-rec: #EF4444; }
 @media (max-width: 768px) {
   :root { --section-padding: 64px; }
 }
@@ -161,7 +161,7 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 .ed-item p { max-width: 62ch; }
 .ed-caso { margin: 48px 0 0; }
 .ed-caso__fotos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.ed-caso__marco { position: relative; min-height: 0; overflow: hidden; background: #0E1016; }
+.ed-caso__marco { position: relative; min-height: 0; overflow: hidden; background: var(--m-foto-fondo); }
 .ed-caso__principal { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 1024 / 478; }
 .ed-caso__marco:not(.ed-caso__principal) { grid-column: 1; }
 .ed-caso__marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -209,7 +209,7 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 /* ---------- Bandas de color: después del inicio, las secciones alternan turquesa, blanco y oscuro ----------
    Cada banda define sus colores en variables --c-*; los componentes las usan con el color
    de las páginas blancas (blog y legales) como respaldo; la tarjeta blanca del formulario (.vf) las anula. */
-.ed-sec--oscuro { --c-fondo: var(--m-tinta); --c-titulo: #fff; --c-texto: var(--m-claro); --c-suave: var(--m-claro-suave); --c-linea: var(--m-linea-azul); --c-acento: #4FB3E8; --c-verde: #39B65A; --c-agua: var(--m-agua); --c-agua-halo: rgba(22, 155, 220, 0.22); --c-tubo: rgba(255, 255, 255, 0.12); --c-enlace: #fff; --c-foco: #fff; }
+.ed-sec--oscuro { --c-fondo: var(--m-tinta); --c-titulo: #fff; --c-texto: var(--m-claro); --c-suave: var(--m-claro-suave); --c-linea: var(--m-linea-azul); --c-acento: var(--m-celeste); --c-verde: var(--m-verde-logo); --c-agua: var(--m-agua); --c-agua-halo: rgba(22, 155, 220, 0.22); --c-tubo: rgba(255, 255, 255, 0.12); --c-enlace: #fff; --c-foco: #fff; }
 .ed-sec--banda { --c-fondo: var(--m-banda); --c-titulo: #fff; --c-texto: #E2EDEE; --c-suave: #B8DCDB; --c-linea: rgba(255, 255, 255, 0.2); --c-acento: #A5E6E3; --c-verde: #8FE3A6; --c-agua: #A5E6E3; --c-agua-halo: rgba(165, 230, 227, 0.25); --c-tubo: rgba(255, 255, 255, 0.16); --c-enlace: #fff; --c-foco: #fff; }
 .ed-sec--oscuro, .ed-sec--banda { background: var(--c-fondo); color: var(--c-texto); border-top: 0; }
 .ed-sec--blanco { background: var(--m-papel); border-top: 0; }
@@ -275,7 +275,7 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 .d-pantalla { fill: rgba(3, 8, 16, 0.55); stroke: var(--m-claro); stroke-width: 1.5; }
 .d-anillo { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; }
 .d-anillo.d-i3, .d-anillo.d-i4 { stroke: rgba(255, 255, 255, 0.25); }
-.d-hueco { fill: #03070E; }
+.d-hueco { fill: var(--m-hueco); }
 .d-rec { fill: var(--c-agua, var(--m-agua)); }
 .d-progreso { fill: none; stroke: var(--c-agua, var(--m-agua)); stroke-width: 3; stroke-linecap: round; transform-box: fill-box; transform-origin: 0 50%; }
 .d-hoja { fill: rgba(255, 255, 255, 0.04); stroke: var(--m-claro); stroke-width: 1.5; }
@@ -403,7 +403,7 @@ main .vf-sec__head a, main .vf-sec__head a:hover { color: #fff; }
 .vf__opt:has(input:checked) { border-color: var(--m-azul); background: var(--m-tinte); }
 .vf__opt-t { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--m-tinta); }
 .vf__opt-d { grid-column: 2; font-size: 14px; line-height: 1.4; color: var(--m-suave); }
-.vf__opt input, .vf__marca input { -webkit-appearance: none; appearance: none; flex-shrink: 0; width: 18px; height: 18px; margin: 2px 0 0; border: 1.5px solid #8A90A2; background: #fff; cursor: pointer; }
+.vf__opt input, .vf__marca input { -webkit-appearance: none; appearance: none; flex-shrink: 0; width: 18px; height: 18px; margin: 2px 0 0; border: 1.5px solid var(--m-control); background: #fff; cursor: pointer; }
 .vf__opt input { grid-row: 1 / span 2; border-radius: 50%; }
 .vf__opt input:checked, .vf__marca input[type="radio"]:checked { border: 6px solid var(--m-azul); }
 .vf__opt input:focus-visible, .vf__marca input:focus-visible { outline: 2px solid var(--m-azul); outline-offset: 2px; }
@@ -427,7 +427,7 @@ main .vf-sec__head a, main .vf-sec__head a:hover { color: #fff; }
 .vf__campo input { width: 100%; padding: 12px 14px; font-size: 16px; line-height: 1.4; color: var(--m-tinta); background: #fff; border: 1px solid var(--m-borde); border-radius: 6px; }
 .vf__campo select { width: 100%; padding: 12px 14px; font-size: 16px; line-height: 1.4; color: var(--m-tinta); border: 1px solid var(--m-borde); border-radius: 6px; -webkit-appearance: none; appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B1A2E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px; }
 .vf__campo textarea { width: 100%; padding: 12px 14px; font-size: 16px; line-height: 1.4; color: var(--m-tinta); background: #fff; border: 1px solid var(--m-borde); border-radius: 6px; min-height: 96px; resize: vertical; }
-.vf__campo input::placeholder, .vf__campo textarea::placeholder { color: #8A90A2; }
+.vf__campo input::placeholder, .vf__campo textarea::placeholder { color: var(--m-control); }
 .vf__campo input:focus, .vf__campo select:focus, .vf__campo textarea:focus { outline: none; border-color: var(--m-azul); box-shadow: 0 0 0 3px rgba(16, 104, 176, 0.18); }
 .vf__error { margin-top: 8px; font-size: 14px; color: var(--m-error); }
 .vf [aria-invalid="true"] { border-color: var(--m-error); }
@@ -600,8 +600,6 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
 .sticky-mobile-bar__btn--call:hover { background: var(--m-tinta-clara); }
 .sticky-mobile-bar__btn--visita { background: var(--m-azul); color: #fff; }
 .sticky-mobile-bar__btn--visita:hover { background: var(--m-azul-osc); }
-.sticky-mobile-bar__btn--wa { background: #25D366; color: #fff; }
-.sticky-mobile-bar__btn--wa:hover, .sticky-mobile-bar__btn--wa:active { background: #1EBE5D; color: #fff; }
 .floating-whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 1000; transition: opacity .2s ease, visibility .2s ease; }
 .floating-whatsapp.is-oculto { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-width: 768px) {
@@ -644,91 +642,20 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
   .ed-caso__marco:hover img { transform: none; }
 }
 
-/* ---------- Tarjeta de Otros Trabajos y Factibilidad ---------- */
-.ed-otros-trabajos {
-  margin-top: 36px;
-  padding: 24px 28px;
-  background: var(--m-tinte);
-  border: 1px dashed var(--m-azul);
-  border-radius: var(--radius-card);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.ed-otros-trabajos__badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--m-azul);
-  margin-bottom: 6px;
-}
-.ed-otros-trabajos__title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--m-tinta);
-  line-height: 1.3;
-}
-.ed-otros-trabajos__desc {
-  font-size: 14px;
-  color: var(--m-texto);
-  line-height: 1.5;
-  margin-top: 6px;
-  max-width: 65ch;
-}
-.ed-otros-trabajos__action {
-  flex-shrink: 0;
-}
-.ed-otros-trabajos__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--m-tinta) !important;
-  background: #fff;
-  border: 1px solid var(--m-borde) !important;
-  font-weight: 600;
-  white-space: nowrap;
-  padding: 12px 20px;
-  border-radius: var(--radius-btn);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-  text-decoration: none;
-  font-size: 14px;
-}
-.ed-otros-trabajos__btn:hover {
-  border-color: var(--m-azul) !important;
-  color: var(--m-azul) !important;
-  background: #fff;
-}
-@media (max-width: 860px) {
-  .ed-otros-trabajos {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .ed-otros-trabajos__action {
-    width: 100%;
-  }
-  .ed-otros-trabajos__btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-/* ---------- HUD / Visor de Control en el Hero ---------- */
+/* ---------- Visor de cámara del inicio ---------- */
 .ed-hud {
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(16, 152, 216, 0.4);
   box-shadow: 0 20px 40px -10px rgba(3, 9, 18, 0.7), 0 0 30px rgba(16, 152, 216, 0.15);
-  background: #0B101D;
+  background: var(--m-visor);
 }
 .ed-hud__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #141B30;
+  background: var(--m-visor-barra);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -746,7 +673,7 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #EF4444;
+  background: var(--m-rec);
   animation: pulseLive 2s infinite ease-in-out;
 }
 @keyframes pulseLive {
@@ -760,7 +687,7 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
 .ed-hud__visor {
   position: relative;
   padding: 24px 24px 16px;
-  background: radial-gradient(circle at center top, rgba(16, 152, 216, 0.08), transparent 70%), #0A0D18;
+  background: radial-gradient(circle at center top, rgba(16, 152, 216, 0.08), transparent 70%), var(--m-visor-pantalla);
 }
 .ed-hud__scanline {
   position: absolute;
@@ -780,7 +707,7 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #141B30;
+  background: var(--m-visor-barra);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 11px;
   color: var(--m-claro-suave);
