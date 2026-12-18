@@ -640,7 +640,11 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
   .vf__step.is-active { animation: none; }
   .vf__progress span, .vf__opt, .ed-btn, .site-header__nav-link::after, .ed-caso__marco img, .ed-recorrido__nodo { transition: none; }
   .ed-caso__marco:hover img { transform: none; }
+  .ed-hud__dot, .ed-hud__scanline { animation: none; }
 }
+/* Enlace "Saltar al contenido": oculto hasta que se llega a él con el teclado */
+.saltar { position: absolute; left: 12px; top: -60px; z-index: 2000; padding: 10px 16px; border-radius: var(--radius-btn); background: #fff; color: var(--m-tinta); font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 12px; }
 
 /* ---------- Visor de cámara del inicio ---------- */
 .ed-hud {

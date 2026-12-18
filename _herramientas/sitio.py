@@ -110,7 +110,7 @@ def footer(rel):
         <p class="site-footer__about">Videoinspección de aguas lluvias en Santiago, la V y la VI Región: bajadas, drenes, cámaras decantadoras y sumideros. Vemos el problema antes de romper.</p>
       </div>
       <div>
-        <h2 class="site-footer__title">Servicios</h2>
+        <p class="site-footer__title">Servicios</p>
         <ul class="site-footer__list">
           <li><a href="{inicio}">{servicio}</a></li>
           <li><a href="{p}empresas.html">Edificios y condominios</a></li>
@@ -120,7 +120,7 @@ def footer(rel):
         </ul>
       </div>
       <div>
-        <h2 class="site-footer__title">Cobertura</h2>
+        <p class="site-footer__title">Cobertura</p>
         <ul class="site-footer__list">
           <li>Región Metropolitana</li>
           <li>V Región</li>
@@ -128,7 +128,7 @@ def footer(rel):
         </ul>
       </div>
       <div>
-        <h2 class="site-footer__title">Contacto</h2>
+        <p class="site-footer__title">Contacto</p>
         <ul class="site-footer__list">
           <li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp {TEL_VISIBLE}</a></li>
           <li><a href="tel:{TEL}">Llamar {TEL_VISIBLE}</a></li>
@@ -151,14 +151,14 @@ def contact_bits(msg, visita):
   </button>
 </div>
 
-<div class="sticky-mobile-bar">
+<nav class="sticky-mobile-bar" aria-label="Contacto rápido">
   <a href="tel:{TEL}" class="sticky-mobile-bar__btn sticky-mobile-bar__btn--call" data-call data-placement="sticky_bar">
     {ICON_TEL} Llamar
   </a>
   <a href="{visita}" class="sticky-mobile-bar__btn sticky-mobile-bar__btn--visita" data-placement="sticky_bar">
     {ICON_VISITA} Pedir visita
   </a>
-</div>'''
+</nav>'''
 
 
 MSG_DEFAULT = "Hola, quiero pedir una visita técnica para revisar las aguas lluvias."
@@ -192,6 +192,10 @@ def apply_chrome(rel):
     s = re.sub(r'<link href="(?:\./|\.\./)?styles\.css(?:\?v=\d+)?" rel="stylesheet"/?>',
                fonts(p) + f'\n<link href="{p}styles.css?v={CSS_VER}" rel="stylesheet"/>', s, count=1)
     s = re.sub(r'src="(\./|\.\./)?app\.js(\?v=\d+)?"', f'src="{p}app.js?v={JS_VER}"', s)
+    # enlace para saltar al contenido (teclado y lectores de pantalla) y destino en <main>
+    s = re.sub(r'\n?<a class="saltar"[^>]*>[^<]*</a>', '', s)
+    s = re.sub(r'(<body[^>]*>)', r'\1\n<a class="saltar" href="#contenido">Saltar al contenido</a>', s, count=1)
+    s = re.sub(r'<main(?![^>]*\bid=)', '<main id="contenido"', s, count=1)
     # encabezado y pie
     s, n1 = re.subn(r'(?s)<header class="site-header".*?</header>', lambda m: header(rel, has_form), s, count=1)
     s, n2 = re.subn(r'(?s)<footer[^>]*>.*?</footer>', lambda m: footer(rel), s, count=1)
@@ -199,7 +203,7 @@ def apply_chrome(rel):
     # flotante y barra móvil: se quitan las versiones antiguas y se pone la estándar tras el pie
     s = re.sub(r'(?s)\n?<div class="floating-whatsapp".*?</button>\s*</div>', '', s)
     # la barra tiene enlaces (antes un botón): se quitan todas las copias, también las que quedaron repetidas
-    s = re.sub(r'(?s)\n*<div class="sticky-mobile-bar">.*?</(?:a|button)>\s*</div>', '', s)
+    s = re.sub(r'(?s)\n*<(?:div|nav) class="sticky-mobile-bar"[^>]*>.*?</(?:a|button)>\s*</(?:div|nav)>', '', s)
     msg = MSG.get(rel, MSG_DEFAULT)
     if rel.startswith("comunas/"):
         name = dict(COMUNAS)[pathlib.Path(rel).stem]
@@ -207,7 +211,7 @@ def apply_chrome(rel):
     visita = "#formulario" if 'id="formulario"' in s else f"{p}index.html#formulario"
     s = s.replace("</footer>", "</footer>\n\n" + contact_bits(msg, visita), 1)
     # sin líneas en blanco acumuladas entre la barra móvil y lo que sigue (antes crecían en cada ejecución)
-    s = re.sub(r'(?s)(<div class="sticky-mobile-bar">.*?</(?:a|button)>\s*</div>)\s*', lambda m: m.group(1) + "\n\n", s, count=1)
+    s = re.sub(r'(?s)(<nav class="sticky-mobile-bar"[^>]*>.*?</(?:a|button)>\s*</nav>)\s*', lambda m: m.group(1) + "\n\n", s, count=1)
     # esquema de aguas lluvias y datos del equipo: la misma versión en todas las páginas
     s = re.sub(r'(?s)(<figure class="esquema"[^>]*>\s*)<svg\b.*?</svg>', lambda m: m.group(1) + ESQUEMA_SVG, s)
     s = re.sub(r'(?s)<ul class="ed-hero__datos".*?</ul>', lambda m: HERO_DATOS, s)
@@ -630,7 +634,7 @@ def landing(rel, d):
 
 
 EMPRESAS = dict(
-    title="Inspección de aguas lluvias para edificios y condominios | Visión Inspección",
+    title="Aguas lluvias en edificios y condominios | Visión Inspección",
     meta="Videoinspección de bajadas de aguas lluvias, drenes, cámaras decantadoras y sumideros en edificios y condominios. Informe con fotos y video para el comité o la asamblea.",
     area="Región Metropolitana, V Región y VI Región, Chile",
     tag="Para administradores de edificios y condominios",
@@ -662,7 +666,7 @@ EMPRESAS = dict(
 
 
 DANOS = dict(
-    title="Daños por lluvia: revisión de aguas lluvias después de un temporal | Visión Inspección",
+    title="Daños por lluvia: revisión con cámara | Visión Inspección",
     meta="Después de un temporal, revisamos con cámara bajadas, drenes y sumideros para ver en qué punto falló el sistema. Informe con fotos, video y ubicación por tramo.",
     area="Región Metropolitana, V Región y VI Región, Chile",
     tag="Para administraciones, comités y empresas",
@@ -693,7 +697,7 @@ DANOS = dict(
 
 
 CONSTRUCTORAS = dict(
-    title="Inspección de aguas lluvias para constructoras e inmobiliarias | Visión Inspección",
+    title="Inspección de aguas lluvias para constructoras | Visión Inspección",
     meta="Videoinspección de bajadas de aguas lluvias, drenes y sumideros para recepción de obra, pre-entrega y postventa. Informe técnico con video y ubicación por tramo.",
     og_desc="Bajadas, drenes y sumideros revisados con cámara para recepción de obra, pre-entrega y postventa. Informe técnico con video.",
     area="Región Metropolitana, V Región y VI Región, Chile",
