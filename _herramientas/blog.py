@@ -219,7 +219,7 @@ def blog_index():
     p = ROOT / "blog" / "index.html"
     s = p.read_text(encoding="utf-8")
     items = "\n".join(item(a) for a in ARTICULOS)
-    main = f'''<main>
+    main = f'''<main id="contenido">
 <section class="ed-banda" aria-labelledby="blog-t">
   <div class="ed-wrap">
     <h1 class="ed-banda__titulo" id="blog-t">Blog</h1>
