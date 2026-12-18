@@ -111,6 +111,7 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 .ed-hero__note { max-width: 36em; margin-top: 20px; font-size: 16px; color: var(--m-claro-suave); }
 .ed-hero__note strong { font-weight: 600; color: #fff; }
 .ed-hero__visual { padding: 28px 28px 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--m-linea-azul); }
+.ed-hero__visual--visor { padding: 0; background: none; border: 0; }
 .ed-hero__lead + .ed-hero__lead { margin-top: 12px; font-size: 17px; }
 .ed-hero .ed-btn--primary { background: #fff; color: var(--m-tinta); }
 .ed-hero .ed-btn--primary:hover { background: var(--m-tinte); color: var(--m-azul-osc); }
@@ -138,6 +139,7 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
   .ed-hero__lead { font-size: 17px; }
   .ed-hero__actions .ed-btn { width: 100%; }
   .ed-hero__visual { padding: 16px 16px 12px; }
+  .ed-hero__visual--visor { padding: 0; }
   .ed-hero__datos { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
   .ed-hero__datos li, .ed-hero__datos li + li { padding: 12px 0; border-left: 0; }
   .ed-hero__datos li + li { border-top: 1px solid var(--m-linea-azul); }
@@ -724,4 +726,9 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
   border: 1px solid rgba(16, 152, 216, 0.4);
   color: #fff;
   font-weight: 600;
+}
+/* En celular el visor es más bajo: sin el pie de foto ni la franja inferior (la leyenda ya está en el esquema) */
+@media (max-width: 640px) {
+  .ed-hud__visor { padding: 14px 14px 8px; }
+  .ed-hud .esquema figcaption, .ed-hud__footer { display: none; }
 }

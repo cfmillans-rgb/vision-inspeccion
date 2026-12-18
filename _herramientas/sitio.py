@@ -97,9 +97,9 @@ def header(rel, has_form):
 def footer(rel):
     p = prefix_for(rel)
     comunas = ", ".join(f'<a href="{p}comunas/{slug}.html">{name}</a>' for slug, name in COMUNAS)
-    # La portada enlaza a "/" y nombra el servicio en general; las demás páginas, a index.html
+    # La portada enlaza a "/"; las demás páginas, a index.html
     inicio = "/" if rel == "index.html" else f"{p}index.html"
-    servicio = "Videoinspección de tuberías y redes" if rel == "index.html" else "Videoinspección de aguas lluvias"
+    servicio = "Videoinspección de aguas lluvias"
     return f'''<footer class="site-footer">
   <div class="container container--wide">
     <div class="site-footer__grid">
@@ -326,6 +326,27 @@ HERO_DATOS = ('<ul class="ed-hero__datos">\n'
 def esquema_figure(caption):
     return (f'<figure class="esquema">\n          {ESQUEMA_SVG}\n'
             f'          <figcaption>{caption}</figcaption>\n        </figure>')
+
+
+def visor(caption):
+    """Inicio de todas las páginas de venta: el esquema dentro del visor de la cámara.
+    La barra y el pie del visor son decorativos (aria-hidden); el esquema tiene su título y descripción."""
+    return (f'<div class="ed-hero__visual ed-hero__visual--visor">\n'
+            f'      <div class="ed-hud">\n'
+            f'        <div class="ed-hud__bar" aria-hidden="true">\n'
+            f'          <span class="ed-hud__rec"><span class="ed-hud__dot"></span>REC · CAM_01</span>\n'
+            f'          <span>HD 1080p · <span class="ed-hud__depth">14.2 m</span></span>\n'
+            f'        </div>\n'
+            f'        <div class="ed-hud__visor">\n'
+            f'          <div class="ed-hud__scanline" aria-hidden="true"></div>\n'
+            f'        {esquema_figure(caption)}\n'
+            f'        </div>\n'
+            f'        <div class="ed-hud__footer" aria-hidden="true">\n'
+            f'          <span>Tecnología de videoinspección de empuje</span>\n'
+            f'          <span class="ed-hud__badge">30 m de cable</span>\n'
+            f'        </div>\n'
+            f'      </div>\n'
+            f'    </div>')
 
 
 def faq_html(items):
@@ -612,9 +633,7 @@ def landing(rel, d):
       </div>
       <p class="ed-hero__note"><strong>Visita técnica: $35.000</strong>, que se descuenta completo del valor de la inspección si la contrata.</p>
     </div>
-    <div class="ed-hero__visual">
-      {esquema_figure(d["caption"])}
-    </div>
+    {visor(d["caption"])}
   </div>
   <div class="ed-wrap">
     {HERO_DATOS}
