@@ -1,5 +1,5 @@
 /* Visión Inspección - portada.js
-   Solo la portada: el edificio en corte con sus partes y las fotos del caso real.
+   Solo la portada: el edificio en corte con sus partes.
    Sin JavaScript se ven las cinco partes, una debajo de otra. */
 (function () {
   const partes = document.querySelector("[data-partes]");
@@ -63,17 +63,5 @@
     partes.classList.add("is-vivo");
     pintar(0);
     elegir(1);
-  }
-
-  const caso = document.querySelector(".p-caso");
-  if (caso) {
-    const foto = caso.querySelector(".p-caso__foto img"), pie = caso.querySelector("figcaption");
-    const botones = Array.from(caso.querySelectorAll("[data-foto]"));
-    botones.forEach(b => b.addEventListener("click", () => {
-      foto.src = b.dataset.foto;
-      foto.alt = pie.textContent = b.dataset.pie;
-      botones.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    }));
-    caso.classList.add("is-vivo");
   }
 })();

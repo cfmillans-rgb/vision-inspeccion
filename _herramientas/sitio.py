@@ -291,7 +291,7 @@ def faq_schema(items):
 # Un solo negocio en todo el sitio: la portada lo describe completo (index.html) y las demás
 # páginas lo citan con el mismo @id, para que Google entienda que es la misma empresa.
 NEGOCIO_ID = "https://visioninspeccion.cl/#negocio"
-DESC_SERVICIO = "Videoinspección de sistemas de aguas lluvias: bajadas, drenes, cámaras decantadoras y sumideros. Informe técnico con fotos y video."
+DESC_SERVICIO = "Videoinspección de sistemas de aguas lluvias: bajadas, drenes, cámaras decantadoras y sumideros. Informe técnico con evidencia visual."
 
 
 def proveedor():
@@ -327,7 +327,7 @@ def form_section(heading, sub=None, p="./", preset=None):
 
 
 COMMON_FAQ = [
-    ("¿Qué incluye la inspección?", "Recorrido con cámara de las bajadas, drenes o tramos acordados, video completo, fotos de cada hallazgo, en qué tramo y a cuántos metros está cada problema, y la recomendación. Todo va en un informe elaborado por un ingeniero en construcción."),
+    ("¿Qué incluye la inspección?", "Recorrido con cámara de las bajadas, drenes o tramos acordados, evidencia visual de cada hallazgo (fotos y, en algunos casos, video), en qué tramo y a cuántos metros está cada problema, y la recomendación. Todo va en un informe elaborado por un ingeniero en construcción."),
     ("¿Cuándo conviene revisar?", "Lo ideal es en primavera o verano, con tiempo para limpiar o reparar antes de las lluvias. También después de un temporal, si aparecieron filtraciones o anegamientos."),
     ("¿Pueden indicar dónde está el problema?", "Indicamos en qué tramo está y a cuántos metros del punto de acceso, según las marcas del cable. Con eso la reparación se hace solo en esa zona."),
     ("¿Cuánto cuesta la visita técnica?", "$35.000, y se descuenta completo del valor de la inspección si la contrata. En la visita, un ingeniero en construcción revisa el caso en terreno y, con lo que ve, le entregamos el valor de la inspección."),
@@ -367,8 +367,6 @@ def recorrido_html(items):
 DIBUJOS = {
     # La cámara avanza por la tubería con su cable y encuentra una fisura
     "camara": """<svg class="dibujo dibujo--camara" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><defs><linearGradient id="dLuzCamara"><stop offset="0" class="d-luz-ini"/><stop offset="1" class="d-luz-fin"/></linearGradient></defs><rect class="d-tubo" x="0" y="36" width="240" height="78"/><rect class="d-agua-capa" x="0" y="104" width="240" height="10"/><path class="d-agua-fina" d="M0 104H240"/><path class="d-trazo" d="M0 36H240M0 114H240"/><path class="d-tenue" d="M76 29v7M76 114v7M156 29v7M156 114v7"/><path class="d-cable" d="M0 75H136"/><g class="d-cam"><path class="d-luz" fill="url(#dLuzCamara)" d="M172 70L206 37H238V113H206L172 80Z"/><rect class="d-cuerpo" x="136" y="66" width="34" height="18" rx="9"/><circle class="d-lente" cx="162" cy="75" r="6.5"/><circle class="d-ojo" cx="162" cy="75" r="3.2"/></g><path class="d-fisura" pathLength="1" d="M209 36l2 8 4-3 2 9"/><circle class="d-pulso" cx="213" cy="46" r="12"/></svg>""",
-    # La pantalla en terreno: el interior de la tubería y el video que se graba
-    "pantalla": """<svg class="dibujo dibujo--pantalla" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect class="d-pantalla" x="34" y="10" width="172" height="108" rx="4"/><path class="d-agua-sup" d="M86 82L112.7 63.1H127.3L154 82Z"/><circle class="d-anillo d-i1" cx="120" cy="58" r="42"/><circle class="d-anillo d-i2" cx="120" cy="58" r="28"/><circle class="d-anillo d-i3" cx="120" cy="58" r="17"/><circle class="d-anillo d-i4" cx="120" cy="58" r="9"/><circle class="d-hueco" cx="120" cy="58" r="4.5"/><circle class="d-rec" cx="48" cy="24" r="3.5"/><path class="d-tenue" d="M48 108H192"/><path class="d-progreso" d="M48 108H150"/><path class="d-trazo" d="M120 118v12M98 132h44"/></svg>""",
     # El informe: líneas, una foto, la firma y el visto bueno
     "informe": """<svg class="dibujo dibujo--informe" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect class="d-hoja" x="68" y="8" width="104" height="134" rx="3"/><path class="d-titulo d-linea d-i1" pathLength="1" d="M82 24H134"/><g class="d-foto-g"><rect class="d-foto" x="82" y="34" width="38" height="26" rx="1.5"/><circle class="d-anillo-mini" cx="101" cy="47" r="8.5"/><circle class="d-anillo-mini" cx="101" cy="47" r="3.5"/></g><path class="d-tenue d-linea d-i2" pathLength="1" d="M128 38H158"/><path class="d-tenue d-linea d-i3" pathLength="1" d="M128 46H152"/><path class="d-tenue d-linea d-i4" pathLength="1" d="M128 54H156"/><path class="d-tenue d-linea d-i5" pathLength="1" d="M82 72H158"/><path class="d-tenue d-linea d-i6" pathLength="1" d="M82 80H150"/><path class="d-tenue d-linea d-i7" pathLength="1" d="M82 88H156"/><path class="d-tenue d-linea d-i8" pathLength="1" d="M82 96H136"/><path class="d-firma d-linea d-i9" pathLength="1" d="M82 124c4-9 8 4 12-3s6-6 10-1 4 3 8-3"/><path class="d-sello d-linea d-i10" pathLength="1" d="M158 121a10 10 0 1 1-20 0a10 10 0 1 1 20 0"/><path class="d-visto d-linea d-i11" pathLength="1" d="M143.5 121l4 4 6.5-7.5"/></svg>""",
     # Una foto y el estado de cada tramo; el del medio tiene un hallazgo
@@ -382,8 +380,7 @@ DIBUJOS = {
 # Qué dibujo va con cada cosa que se entrega
 RECIBE_DIBUJO = {
     "Inspección con cámara": "camara",
-    "Video del recorrido": "pantalla",
-    "Video HD del recorrido": "pantalla",
+    "Evidencia visual": "fotos",
     "Informe elaborado por un ingeniero": "informe",
     "Informe técnico": "informe",
     "Fotos y estado de cada tramo": "fotos",
@@ -420,7 +417,7 @@ REPARACION = ("No reparamos durante la inspección, para que el diagnóstico sea
 
 # Por qué no hay valores por WhatsApp, bajo los pasos de las páginas de servicio y comuna
 NOTA_VALOR = ('El valor de la inspección depende de los accesos, de los metros de bajadas y drenes por recorrer y del estado de la red, '
-              'y eso se ve en terreno: por eso no lo damos por WhatsApp ni con fotos. El informe y el video se los enviamos cuando '
+              'y eso se ve en terreno: por eso no lo damos por WhatsApp ni con fotos. El informe se lo enviamos cuando '
               'terminamos de revisar las imágenes, y las fechas se coordinan con usted. Más detalle en '
               '<a href="{p}blog/cuanto-cuesta-videoinspeccion-tuberias.html">qué determina el valor de la inspección</a>.')
 
@@ -581,11 +578,11 @@ def landing(rel, d):
 
 EMPRESAS = dict(
     title="Aguas lluvias en edificios y condominios | Visión Inspección",
-    meta="Videoinspección de bajadas de aguas lluvias, drenes, cámaras decantadoras y sumideros en edificios y condominios. Informe con fotos y video para el comité o la asamblea.",
+    meta="Videoinspección de bajadas de aguas lluvias, drenes, cámaras decantadoras y sumideros en edificios y condominios. Informe con evidencia visual para el comité o la asamblea.",
     area="Región Metropolitana, V Región y VI Región, Chile",
     tag="Para administradores de edificios y condominios",
     h1="Aguas lluvias revisadas por dentro", h1_accent="para edificios y condominios.",
-    hero_desc=["Revisamos con cámara las bajadas, los drenes, las cámaras decantadoras y los sumideros del edificio. Le entregamos un informe con fotos y video que puede presentar al comité o a la asamblea."],
+    hero_desc=["Revisamos con cámara las bajadas, los drenes, las cámaras decantadoras y los sumideros del edificio. Le entregamos un informe con evidencia visual que puede presentar al comité o a la asamblea."],
     caption="Edificio en corte con su red de aguas lluvias: los puntos que revisamos en un edificio.",
     msg=MSG["empresas.html"],
     revisamos_titulo="Qué revisamos en un edificio",
@@ -598,12 +595,12 @@ EMPRESAS = dict(
                ("Drenes y muros de contención", "Drenes con sedimento o aplastados que dejan humedad en los muros del subterráneo."),
                ("Cámaras decantadoras", "Nivel de sedimento y estado de las tuberías que entran y salen.")],
     recibe=[("Inspección con cámara", "Recorremos bajadas y drenes por dentro desde embudos, registros, sumideros o cámaras, sin picar."),
-            ("Informe elaborado por un ingeniero", "Fotos y video de cada tramo, a cuántos metros del acceso está cada problema y qué se recomienda. Sirve para el comité o la asamblea."),
+            ("Informe elaborado por un ingeniero", "Evidencia visual de cada tramo, a cuántos metros del acceso está cada problema y qué se recomienda. Sirve para el comité o la asamblea."),
             ("Prioridades para la mantención", "Qué conviene limpiar o reparar primero y qué puede esperar, para llegar al invierno con el sistema revisado.")],
     pasos=[("Visita técnica", "Un ingeniero en construcción revisa en terreno el caso y los accesos, coordinado con la administración o la conserjería, y evalúa si la cámara puede entrar o si antes hay que sacar sedimento. Con lo que ve, le entregamos el valor de la inspección; si no es viable, se lo decimos."),
            ("Inspeccionamos", "Entramos con la cámara y recorremos los tramos acordados. Usted puede ver la pantalla en terreno."),
-           ("Informamos", "Le enviamos el informe con fotos, el video del recorrido y las recomendaciones. " + REPARACION)],
-    faq=[("¿Sirve el informe para la asamblea?", "Sí. Incluye fotos, video y la ubicación de cada hallazgo por tramo, para que el comité decida con evidencia."),
+           ("Informamos", "Le enviamos el informe con la evidencia visual y las recomendaciones. " + REPARACION)],
+    faq=[("¿Sirve el informe para la asamblea?", "Sí. Incluye evidencia visual y la ubicación de cada hallazgo por tramo, para que el comité decida con respaldo."),
          ("¿Pueden saber si una filtración viene de una bajada común o de una terraza?", "En muchos casos sí: recorremos la bajada y la conexión del embudo de la terraza, y vemos en qué tramo está el daño. Queda en el informe para conversarlo con la administración."),
          ("¿Tienen una lista para revisar el edificio antes del invierno?", 'Sí. Descargue la <a href="./assets/lista-revision-aguas-lluvias.pdf" download>lista de revisión para administradores</a> (PDF de 2 páginas) y úsela para recorrer cubiertas, bajadas, estacionamientos y drenes con el personal del edificio.')] + COMMON_FAQ,
     form_h="Pida su visita técnica",
@@ -613,11 +610,11 @@ EMPRESAS = dict(
 
 DANOS = dict(
     title="Daños por lluvia: revisión con cámara | Visión Inspección",
-    meta="Después de un temporal, revisamos con cámara bajadas, drenes y sumideros para ver en qué punto falló el sistema. Informe con fotos, video y ubicación por tramo.",
+    meta="Después de un temporal, revisamos con cámara bajadas, drenes y sumideros para ver en qué punto falló el sistema. Informe con evidencia visual y ubicación por tramo.",
     area="Región Metropolitana, V Región y VI Región, Chile",
     tag="Para administraciones, comités y empresas",
     h1="Después de un temporal,", h1_accent="vea en qué punto falló el sistema.",
-    hero_desc=["Revisamos con cámara bajadas, drenes y sumideros para encontrar el tramo donde empezó el problema. El informe trae fotos, video y la ubicación de cada hallazgo, elaborado por un ingeniero en construcción, para decidir qué reparar."],
+    hero_desc=["Revisamos con cámara bajadas, drenes y sumideros para encontrar el tramo donde empezó el problema. El informe trae evidencia visual y la ubicación de cada hallazgo, elaborado por un ingeniero en construcción, para decidir qué reparar."],
     caption="Edificio en corte con su red de aguas lluvias: los puntos que revisamos después de un temporal.",
     parada="dren",
     revisamos_titulo="Dónde suele empezar el daño",
@@ -629,12 +626,12 @@ DANOS = dict(
                ("Patios o jardines anegados", "Un dren con sedimento, raíces o aplastado deja de evacuar el agua del terreno."),
                ("Humedad en muros del subterráneo", "El dren del muro de contención está colapsado o con sedimento, y el agua queda contra el muro."),
                ("Cámaras decantadoras llenas", "El sedimento pasa al sistema y termina obstruyendo los drenes que vienen después.")],
-    recibe=[("Video del recorrido", "El recorrido completo de la cámara por los tramos revisados, en formato digital."),
+    recibe=[("Inspección con cámara", "Recorremos por dentro los tramos relacionados con el daño, sin picar."),
             ("Fotos y estado de cada tramo", "Una foto de cada hallazgo, con su descripción y lo que conviene reparar primero."),
             ("Ubicación por tramo", "En qué tramo está cada hallazgo y a cuántos metros del punto de acceso, según las marcas del cable.")],
     pasos=[("Visita técnica", "Un ingeniero en construcción revisa los daños y los accesos, y evalúa si la cámara puede entrar o si antes hay que sacar sedimento. Con lo que ve, le entregamos el valor de la inspección; si no es viable, se lo decimos."),
-           ("Inspeccionamos", "Recorremos con la cámara los tramos relacionados con el daño y grabamos todo el recorrido."),
-           ("Informamos", "Le enviamos el informe en PDF y el video, con lo que conviene reparar y en qué tramo. " + REPARACION)],
+           ("Inspeccionamos", "Recorremos con la cámara los tramos relacionados con el daño y registramos cada hallazgo."),
+           ("Informamos", "Le enviamos el informe en PDF, con la evidencia visual, lo que conviene reparar y en qué tramo. " + REPARACION)],
     faq=[("¿Pueden revisar si ya se limpió o se reparó?", "Sí, pero conviene revisar antes de intervenir: así queda registro de cómo estaba el sistema cuando ocurrió el daño."),
          ("¿El informe dice quién debe pagar la reparación?", "No. Muestra qué se encontró y en qué tramo. Quién asume la reparación lo definen las partes.")] + COMMON_FAQ,
     form_h="Pida una visita técnica",
@@ -645,8 +642,8 @@ DANOS = dict(
 
 CONSTRUCTORAS = dict(
     title="Inspección de aguas lluvias para constructoras | Visión Inspección",
-    meta="Videoinspección de bajadas de aguas lluvias, drenes y sumideros para recepción de obra, pre-entrega y postventa. Informe técnico con video y ubicación por tramo.",
-    og_desc="Bajadas, drenes y sumideros revisados con cámara para recepción de obra, pre-entrega y postventa. Informe técnico con video.",
+    meta="Videoinspección de bajadas de aguas lluvias, drenes y sumideros para recepción de obra, pre-entrega y postventa. Informe técnico con evidencia visual y ubicación por tramo.",
+    og_desc="Bajadas, drenes y sumideros revisados con cámara para recepción de obra, pre-entrega y postventa. Informe técnico con evidencia visual.",
     area="Región Metropolitana, V Región y VI Región, Chile",
     schema=json.dumps({"@context": "https://schema.org", "@type": "Service",
                        "name": "Inspección de aguas lluvias para constructoras e inmobiliarias",
@@ -656,20 +653,20 @@ CONSTRUCTORAS = dict(
                        "areaServed": "Región Metropolitana, V Región y VI Región, Chile"},
                       ensure_ascii=False, indent=2),
     h1_full="Aguas lluvias documentadas antes, durante y después de la obra",
-    hero_desc=["Revisamos con cámara bajadas, drenes, cámaras decantadoras y sumideros, y entregamos un informe técnico con video para la recepción de obra, el respaldo ante propietarios y la gestión de postventa."],
+    hero_desc=["Revisamos con cámara bajadas, drenes, cámaras decantadoras y sumideros, y entregamos un informe técnico con evidencia visual para la recepción de obra, el respaldo ante propietarios y la gestión de postventa."],
     caption="Edificio en corte con su red de aguas lluvias: los puntos que conviene revisar antes de la entrega.",
     parada="decantadora",
     revisamos_titulo="¿Por qué revisar las aguas lluvias de una obra?",
     intro="Una bajada embutida o un dren bajo el relleno son de los sistemas más caros de reparar cuando el edificio ya está terminado. Documentar su estado en cada etapa protege a la empresa y reduce los reclamos después del primer invierno.",
     revisamos=[("Recepción de obra", "Documente el estado de bajadas, drenes y sumideros antes de la recepción. El informe visual complementa la carpeta técnica y deja registro del estado real del sistema al momento de la entrega."),
-               ("Postventa y garantía", "Cuando un propietario reclama por una filtración o un anegamiento, la inspección muestra si el origen está en el sistema de aguas lluvias y en qué tramo. Con video y la ubicación de cada hallazgo, el diagnóstico es objetivo."),
+               ("Postventa y garantía", "Cuando un propietario reclama por una filtración o un anegamiento, la inspección muestra si el origen está en el sistema de aguas lluvias y en qué tramo. Con evidencia visual y la ubicación de cada hallazgo, el diagnóstico es objetivo."),
                ("Pre-entrega al comprador", "Inspeccionar antes de entregar las llaves deja registro del estado del sistema al momento de la transferencia. Si hay un reclamo después de las primeras lluvias, la evidencia ya existe."),
                ("Después de un temporal", "Si un temporal deja filtraciones o anegamientos en la obra o en un edificio ya entregado, la inspección muestra en qué punto falló el sistema y en qué tramo."),
                ("Control de calidad en obra", "Inspecciones durante la obra permiten detectar defectos antes de cerrar shafts, cielos y rellenos: uniones mal selladas, pendientes incorrectas o restos de material dentro de bajadas y drenes."),
                ("Volumen y proyectos", "Para proyectos con varios edificios, etapas o lotes, programamos las inspecciones por etapa y con tarifas por volumen. Un solo proveedor y un mismo formato de informe.")],
     recibe_titulo="Qué entregamos",
     recibe_sub="Cada inspección genera documentación técnica pensada para las reuniones de obra, los informes de ITO y la comunicación con propietarios.",
-    recibe=[("Video HD del recorrido", "Registro visual completo del interior de bajadas y drenes, en formato digital para archivo y consulta."),
+    recibe=[("Evidencia visual", "Registro del interior de bajadas y drenes, en formato digital para archivo y consulta."),
             ("Informe técnico", "Elaborado por un ingeniero en construcción: fotos, estado de cada tramo, hallazgos y recomendaciones. En PDF."),
             ("Ubicación por tramo", "Cada hallazgo queda registrado con su tramo y la distancia desde el punto de acceso, para que el equipo de obra sepa dónde intervenir.")],
     extra=[dict(id="obras-nuevas", title="Lo que conviene revisar en obras nuevas",
@@ -682,10 +679,10 @@ CONSTRUCTORAS = dict(
     pasos_titulo="Cómo trabajamos con constructoras", pasos_sub="De la visita técnica al informe para la carpeta de obra.",
     pasos=[("Visita técnica", "Un ingeniero en construcción revisa el proyecto, los accesos y el alcance, y evalúa si la cámara puede entrar. Con eso le entregamos el valor de la inspección; si no es viable, se lo decimos."),
            ("Coordinación", "Agendamos la inspección según el calendario de obra. Nos adaptamos a los horarios de faena y a los accesos disponibles."),
-           ("Inspección", "Recorremos bajadas y drenes con cámara HD sumergible (IP68) y grabamos el recorrido completo."),
-           ("Informe", "Informe técnico en PDF y video del recorrido, listos para la carpeta de obra o la postventa. " + REPARACION)],
+           ("Inspección", "Recorremos bajadas y drenes con cámara HD sumergible (IP68) y registramos cada hallazgo."),
+           ("Informe", "Informe técnico en PDF, con la evidencia visual, listo para la carpeta de obra o la postventa. " + REPARACION)],
     faq_titulo="Preguntas frecuentes de constructoras",
-    faq=[("¿El informe sirve para la recepción municipal?", "El informe documenta con video y fotografías el estado interno de bajadas y drenes. Es un respaldo técnico de referencia que puede complementar la documentación de recepción. Consulte con su ITO o con la DOM los requisitos específicos de su proyecto."),
+    faq=[("¿El informe sirve para la recepción municipal?", "El informe documenta con evidencia visual el estado interno de bajadas y drenes. Es un respaldo técnico de referencia que puede complementar la documentación de recepción. Consulte con su ITO o con la DOM los requisitos específicos de su proyecto."),
          ("¿Pueden inspeccionar antes de la entrega a los propietarios?", "Sí. La inspección pre-entrega documenta el estado del sistema de aguas lluvias antes de transferir la responsabilidad al comprador. Esto protege a la constructora ante reclamos posteriores por vicios ocultos."),
          ("¿Trabajan con volumen de unidades?", "Sí. Para proyectos con varios edificios, etapas o lotes, ofrecemos tarifas por volumen y programación de inspecciones por etapa. Después de la visita técnica le enviamos una propuesta para su proyecto."),
          ("¿Qué documento emiten?", "Por ahora emitimos boleta de honorarios."),
@@ -710,7 +707,7 @@ COMUNA_TXT = {
               "Con la cámara vemos en qué tramo está la obstrucción o el daño y a cuántos metros del acceso, para no romper todo el patio."),
     "vitacura": ("Revisión preventiva en propiedades con terminaciones de alto valor.",
                  "En Vitacura, una filtración por aguas lluvias puede significar reponer cielos, revestimientos y pisos de alto costo. Por eso conviene revisar bajadas y drenes antes del invierno, cuando todavía hay tiempo para reparar.",
-                 "La inspección deja un informe con fotos y video para decidir qué hacer y cuándo."),
+                 "La inspección deja un informe con evidencia visual para decidir qué hacer y cuándo."),
     "lo-barnechea": ("Terrenos en pendiente, muros de contención y drenes largos.",
                      "En Lo Barnechea hay muchos terrenos en pendiente, con muros de contención y drenes largos que evacúan el agua de laderas y jardines. Un dren aplastado o lleno de sedimento puede terminar en anegamientos o en humedad en los muros.",
                      "Con 30 m de cable recorremos tramos largos desde un solo acceso y le decimos en qué tramo está el problema, para excavar solo ahí."),
@@ -719,7 +716,7 @@ COMUNA_TXT = {
                    "La cámara muestra dónde entraron las raíces o dónde se acumula el sedimento, para no excavar todo el patio."),
     "maipu": ("Condominios nuevos: revisión dentro de la garantía.",
               "En Maipú hay muchos condominios de construcción reciente. En obras nuevas pueden quedar restos de material dentro de bajadas y drenes, uniones mal selladas o tramos con contrapendiente.",
-              "Una inspección dentro del plazo de garantía deja un informe con fotos y video para presentar el reclamo a la inmobiliaria."),
+              "Una inspección dentro del plazo de garantía deja un informe con evidencia visual para presentar el reclamo a la inmobiliaria."),
     "santiago-centro": ("Edificios antiguos y de uso mixto, con techos planos y patios interiores.",
                         "En Santiago Centro hay muchos edificios antiguos y de uso mixto, con techos planos, patios interiores y bajadas que llevan décadas en servicio. Una cubierta que no evacúa o una bajada quebrada termina en filtraciones en los pisos de abajo.",
                         "Revisamos el tramo con cámara y le decimos dónde está el problema, antes de que afecte a otros pisos o locales."),
@@ -733,7 +730,7 @@ def comuna_data(slug, name):
     angle, p1, p2 = COMUNA_TXT[slug]
     return dict(
         title=f"Videoinspección de aguas lluvias en {name} | Visión Inspección",
-        meta=f"Inspección con cámara de bajadas de aguas lluvias, drenes y sumideros en {name}. {angle} Informe con fotos y video.",
+        meta=f"Inspección con cámara de bajadas de aguas lluvias, drenes y sumideros en {name}. {angle} Informe con evidencia visual.",
         area=f"{name}, Región Metropolitana, Chile",
         servicio=f"Videoinspección de aguas lluvias en {name}",
         tag=f"Aguas lluvias en {name}",
@@ -750,11 +747,11 @@ def comuna_data(slug, name):
                    ("Tubos aplastados", "Drenes deformados por carga, raíces o mala instalación."),
                    ("Contrapendientes", "Tramos donde el agua no escurre y se acumula sedimento.")],
         recibe=[("Inspección con cámara", "Entramos por un embudo, un registro, un sumidero o una cámara, y recorremos la tubería por dentro, sin picar."),
-                ("Informe elaborado por un ingeniero", "Fotos y video de cada tramo, a cuántos metros del acceso está cada problema y qué se recomienda."),
+                ("Informe elaborado por un ingeniero", "Evidencia visual de cada tramo, a cuántos metros del acceso está cada problema y qué se recomienda."),
                 ("Prioridades para la mantención", "Qué conviene limpiar o reparar primero, para llegar al invierno con el sistema revisado.")],
         pasos=[("Visita técnica", f"Coordinamos una visita en {name}: un ingeniero en construcción revisa el caso y los accesos, y evalúa si la cámara puede entrar o si antes hay que sacar sedimento. Con lo que ve, le entregamos el valor de la inspección; si no es viable, se lo decimos."),
                ("Inspeccionamos", "Entramos con la cámara y recorremos bajadas y drenes. Usted ve en la pantalla lo mismo que nosotros."),
-               ("Informamos", "Le enviamos el informe con fotos, el video del recorrido y las recomendaciones. " + REPARACION)],
+               ("Informamos", "Le enviamos el informe con la evidencia visual y las recomendaciones. " + REPARACION)],
         faq=COMMON_FAQ,
         form_h=f"Pida su visita técnica en {name}",
     )
