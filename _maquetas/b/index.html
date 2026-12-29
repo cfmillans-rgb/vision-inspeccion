@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8"><title>Maqueta B: Lo que ve la cámara</title>
+<meta name="claude:search" content="Maqueta de página de inicio para Visión Inspección, videoinspección de aguas lluvias. Abre con una captura real de cámara a pantalla completa y titulares muy grandes; incluye un visor del caso, un informe de ejemplo y un formulario. Blanco, azul y amarillo.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--am:#ffc21a;--az:#0a5fb4;--ti:#07131f;--tx:#33404d}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:17px/1.55 Archivo,system-ui,sans-serif;color:var(--tx);background:#fff;overflow-x:clip;color-scheme:light}a{color:inherit}
+h1,h2,.big{font-stretch:112%;font-weight:800;letter-spacing:-.04em;line-height:.96;color:var(--ti);text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,80px)}h3{color:var(--ti);font-size:23px;line-height:1.2;font-weight:700}
+:focus-visible{outline:3px solid var(--az);outline-offset:3px}
+.w{width:min(1320px,100% - 40px);margin-inline:auto}section{padding:112px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--am);color:var(--ti);font:700 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}.btn:hover{background:#ffd354}
+.hero{position:relative;min-height:min(860px,100svh);background:#0a0d12;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#07131fa0,#07131f00 22%,#07131f00 38%,#07131fd9 70%,#07131f)}
+.hero>div{position:relative;z-index:1}
+.nav{display:flex;align-items:center;gap:30px;padding:22px 0;font-weight:500}.nav img{height:38px;display:block}.nav nav{margin-left:auto;display:flex;gap:28px}.nav a{text-decoration:none}.nav nav a:hover{text-decoration:underline;text-underline-offset:6px}.nav .btn{min-height:46px;padding:0 20px;font-size:16px}
+.ab{margin-top:auto;padding-bottom:44px}h1{color:#fff;font-size:clamp(44px,7.6vw,116px);max-width:11.5em}
+.sub{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:28px}.sub p{font-size:clamp(17px,1.5vw,21px);max-width:37em}
+.sub .btn{font-size:19px;min-height:64px}.sub small{display:block;font-size:15px;margin-top:10px;text-align:center}
+/* clientes */
+.pq{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}
+.pq button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 0;cursor:pointer;font-family:Archivo;font-stretch:112%;font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(32px,5.2vw,76px);color:#7c8894}
+.pq button:hover{color:var(--az)}.pq [aria-selected=true]{color:var(--ti)}
+.pq [role=tabpanel]{background:#eaf3fc;padding:36px;border-radius:20px;min-height:310px;display:flex;flex-direction:column;align-items:flex-start}.pq [role=tabpanel] p{font-size:20px;margin:12px 0 24px}.pq [role=tabpanel] a{margin-top:auto;font-weight:700;color:var(--az);text-underline-offset:5px;padding:8px 0}
+/* visor */
+.vis{background:var(--ti);color:#c7d2dd}.vis h2{color:#fff;max-width:13em}.vis .g{display:grid;grid-template-columns:8fr 4fr;gap:48px;margin-top:52px}
+.pan{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1024/478;background:#000}.pan img{width:100%;height:100%;object-fit:cover;display:block}
+.vis input{width:100%;margin:22px 0 0;height:44px;accent-color:var(--am);cursor:pointer}.mar{display:flex;justify-content:space-between;gap:10px}.mar button{background:none;border:0;color:#c7d2dd;font:600 16px Archivo;min-height:44px;cursor:pointer;padding:0}.mar [aria-pressed=true]{color:var(--am)}
+.vis h3{color:#fff;font-size:30px;font-stretch:112%;font-weight:800;letter-spacing:-.02em}.vis .d{font-size:19px;margin-top:12px}.vis dl{margin-top:32px;border-top:1px solid #ffffff40;padding-top:20px}.vis dt{font-weight:700;color:#fff}.vis dd{margin:2px 0 16px}
+/* informe */
+.inf{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}.inf ul{padding:0;list-style:none;margin-top:28px}.inf li{padding:14px 0;border-bottom:1px solid #c9d2db;font-size:19px;color:var(--ti);font-weight:500}
+.mesa{background:var(--az);border-radius:28px;padding:52px 48px 0;overflow:hidden}.hoja{background:#fff;padding:32px;box-shadow:0 20px 50px #04294f80;font-size:15px;line-height:1.4}
+.hoja header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--ti);padding-bottom:14px;margin-bottom:18px}.hoja header img{height:26px}
+.hz{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid #d5dce3;align-items:center}.hz img{width:120px;height:66px;object-fit:cover;display:block}.hz b{display:block;color:var(--ti);font-size:16px}.pri{font-weight:700;padding:4px 10px;border-radius:99px;background:var(--am);color:var(--ti);white-space:nowrap}.pri.m{background:#dfe8f1}
+/* precio */
+.pre{background:var(--am);color:var(--ti)}.pre .w{display:grid;grid-template-columns:auto 1fr;gap:28px 72px;align-items:end}.pre .big{font-size:clamp(84px,16vw,248px);line-height:.8;letter-spacing:-.06em}.pre h2{font-size:clamp(28px,3vw,42px);line-height:1.05}.pre p{margin-top:14px;font-size:19px;max-width:32em}
+.pas{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:72px;grid-column:1/-1;padding:0;list-style:none}.pas li{border-top:3px solid var(--ti);padding-top:18px}
+/* terreno */
+.ter{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}.hueco{background:#dbe3ea;min-height:560px;display:grid;place-items:center;text-align:center;padding:40px;color:#33404d}.hueco div{border:3px dashed #7c8894;border-radius:20px;padding:44px 32px;max-width:400px}
+.ter .t{background:var(--az);color:#e3effb;padding:80px max(20px,calc((100vw - 1320px)/2)) 80px 64px}.ter h2{color:#fff;font-size:clamp(36px,4.4vw,62px)}.ter ul{padding:0;list-style:none;margin-top:32px;font-size:20px;color:#fff}.ter li{padding:14px 0;border-top:1px solid #ffffff55}
+.gu{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}.gu a{text-decoration:none}.gu img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:16px;display:block}.gu a:hover h3{color:var(--az)}
+.fo{background:var(--ti);color:#c7d2dd}.fo .w{display:grid;grid-template-columns:1fr 1fr;gap:72px}.fo h2{color:#fff}.fo .i{font-size:20px;margin-top:22px;max-width:28em}
+form>label,legend{display:block;color:#fff;font-weight:700;font-size:20px;margin-bottom:12px;padding:0}fieldset{border:0;padding:0;margin-bottom:30px}.op{display:flex;flex-wrap:wrap;gap:10px}.op label{position:relative;cursor:pointer}.op input{position:absolute;opacity:0;inset:0}.op span{display:flex;align-items:center;min-height:50px;padding:0 20px;border:2px solid #7c8894;border-radius:99px;color:#fff;font-weight:500}.op :checked+span{background:var(--am);border-color:var(--am);color:var(--ti)}.op :focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+form input[type=text]{width:100%;min-height:58px;border-radius:14px;border:0;padding:0 20px;font:inherit;margin-bottom:22px;color:var(--ti)}
+footer{background:var(--ti);color:#c7d2dd;padding:0 0 44px}footer .w{border-top:1px solid #ffffff40;padding-top:36px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center}footer img{height:36px;margin-right:auto}
+@media(max-width:1000px){.nav nav{display:none}.nav .btn{margin-left:auto}.sub,.pq,.vis .g,.inf,.ter,.fo .w,.pre .w{grid-template-columns:1fr}.pq,.inf,.fo .w{gap:40px}.sub .btn{width:100%}.ter .t{padding:64px 20px}.hueco{min-height:340px}}
+@media(max-width:700px){section{padding:72px 0}.ter{padding:0}.pas,.gu{grid-template-columns:1fr;gap:28px}.mesa{padding:24px 16px 0;border-radius:20px}.hoja{padding:18px}.hz{grid-template-columns:76px 1fr;gap:12px}.hz img{width:76px}.hz .pri{grid-column:2;justify-self:start}.nav img{height:27px}.nav .btn{padding:0 14px;font-size:15px}.nav{gap:12px}.pan{aspect-ratio:4/3}.hero>img{object-position:35% 0;height:62%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.pq [role=tabpanel]{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main>
+<div class="hero" id="inicio"><img src="pelota.jpg" alt="Captura de nuestra cámara: una pelota amarilla atrapada dentro de una tubería de aguas lluvias">
+<div class="w nav"><a href="#inicio"><img src="logo-sin-fondo.png" alt="Visión Inspección"></a><nav><a href="#clientes">Para quién</a><a href="#caso">Caso real</a><a href="#informe">El informe</a><a href="#precio">Precio</a></nav><a class="btn" href="#visita">Pedir visita técnica</a></div>
+<div class="w ab"><h1>Esto frenaba el agua en cada temporal</h1><div class="sub"><p>Lo encontramos con cámara, sin romper nada. Hacemos videoinspección de aguas lluvias en edificios, condominios y obras, y le decimos a cuántos metros está el problema.</p><div><a class="btn" href="#visita">Pedir visita por $35.000</a><small>Se descuentan si contrata la inspección</small></div></div></div></div>
+
+<section id="clientes"><div class="w pq"><div role="tablist" aria-label="Para quién trabajamos" id="pq"></div><div role="tabpanel" id="pp" aria-live="polite"></div></div></section>
+
+<section class="vis" id="caso"><div class="w"><h2>Entre con la cámara a un caso real</h2><div class="g"><div><div class="pan"><img id="im" src="bolsas.jpg" alt=""></div><input type="range" id="ra" min="0" max="2" step="1" value="0" aria-label="Avanzar por las capturas del caso"><div class="mar" id="mar"></div></div><div><div aria-live="polite"><h3 id="vt"></h3><p class="d" id="vd"></p></div><dl><dt>Problema</dt><dd>El agua escurría muy lento y rebalsaba las cámaras del patio.</dd><dt>Dónde estaba</dt><dd>En el tramo horizontal de la red.</dd><dt>Qué se rompió para verlo</dt><dd>Nada.</dd></dl></div></div></div></section>
+
+<section id="informe"><div class="w inf"><div><h2>Un informe para decidir, no para archivar</h2><ul><li>Foto y video de cada hallazgo</li><li>En qué tramo y a cuántos metros está</li><li>Qué conviene limpiar o reparar primero</li><li>Elaborado por un ingeniero en construcción</li></ul></div>
+<div class="mesa"><div class="hoja"><header><img src="logo-oscuro.png" alt="Visión Inspección"><span>Ejemplo, metros ilustrativos</span></header><h3 style="margin-bottom:8px">Hallazgos, en orden de prioridad</h3>
+<div class="hz"><img src="bolsas.jpg" alt=""><div><b>Bolsas y sedimento</b>Tramo horizontal, a 14 m. Retirar antes de las lluvias.</div><span class="pri">Primero</span></div><div class="hz"><img src="escombros.jpg" alt=""><div><b>Escombros y agua estancada</b>Tramo horizontal, a 17 m. Limpiar y volver a revisar.</div><span class="pri">Primero</span></div><div class="hz" style="border:0"><img src="pelota.jpg" alt=""><div><b>Pelota</b>Tramo horizontal, a 19 m. Retirar durante la limpieza.</div><span class="pri m">Después</span></div></div></div></div></section>
+
+<section class="pre" id="precio"><div class="w"><p class="big">$35.000</p><div><h2>Es lo que cuesta la visita técnica, y se descuenta completo</h2><p>El valor de la inspección se define en terreno, según los accesos, los metros por recorrer y el estado de la red.</p></div>
+<ol class="pas"><li><h3>Lo visitamos</h3><p style="font-size:17px">Un ingeniero en construcción revisa el problema y evalúa si la cámara puede entrar. Si no la necesita, se lo decimos.</p></li><li><h3>Entramos con cámara</h3><p style="font-size:17px">Recorremos la red desde los accesos que ya existen y grabamos todo. Usted puede ver la pantalla en terreno.</p></li><li><h3>Recibe el informe</h3><p style="font-size:17px">No reparamos durante la inspección, para que el diagnóstico sea independiente. Si lo pide, le cotizamos la reparación.</p></li></ol></div></section>
+
+<section class="ter"><div class="hueco"><div><h3>Aquí va una foto suya en terreno</h3><p style="margin-top:8px">Con el equipo y la cámara en uso, en un edificio reconocible de Santiago.</p></div></div><div class="t"><h2>12 años en construcción. 3&nbsp;mirando redes por dentro.</h2><ul><li>Cámara HD 1080p con 30 m de cable</li><li>Región Metropolitana, V y VI Región</li><li>Solo aguas lluvias: bajadas, drenes, cámaras decantadoras y sumideros</li></ul></div></section>
+
+<section><div class="w"><h2>Antes de llamar, lea esto</h2><div class="gu"><a href="https://visioninspeccion.cl/blog/senales-bajada-aguas-lluvias-obstruida.html"><img src="bolsas.jpg" alt=""><h3>Señales de una bajada de aguas lluvias obstruida</h3></a><a href="https://visioninspeccion.cl/blog/revisar-edificio-despues-de-un-temporal.html"><img src="escombros.jpg" alt=""><h3>Cómo revisar un edificio después de un temporal</h3></a><a href="https://visioninspeccion.cl/blog/cuanto-cuesta-videoinspeccion-tuberias.html"><img src="pelota.jpg" alt=""><h3>Cuánto cuesta una videoinspección de tuberías</h3></a></div></div></section>
+
+<section class="fo" id="visita"><div class="w"><div><h2>Veamos qué hay en su red</h2><p class="i">Al enviar se abre WhatsApp con su solicitud ya escrita, para que la revise antes de mandarla.</p><p class="i">¿Prefiere hablar?<br><a class="big" style="color:#fff;font-size:clamp(28px,3vw,42px);text-decoration:none;display:inline-block;margin-top:8px" href="tel:+56959492372">+56 9 5949 2372</a></p></div>
+<form id="f"><fieldset><legend>¿Qué tipo de recinto es?</legend><div class="op" id="o1"></div></fieldset><fieldset><legend>¿Qué necesita?</legend><div class="op" id="o2"></div></fieldset><label for="com">Comuna</label><input type="text" id="com" name="c" autocomplete="address-level2" required><a class="btn" id="wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/56959492372">Enviar por WhatsApp</a></form></div></section></main>
+<footer><div class="w"><img src="logo-sin-fondo.png" alt="Visión Inspección"><a href="mailto:hola@visioninspeccion.cl">hola@visioninspeccion.cl</a><a href="https://visioninspeccion.cl/blog/">Guías</a><a href="https://visioninspeccion.cl/privacidad.html">Política de privacidad</a><a href="https://visioninspeccion.cl/terminos.html">Términos y condiciones</a></div></footer>
+<script>{
+const $=s=>document.querySelector(s);
+const C=[['Edificios y condominios','Para administraciones y comités','Revisión antes del invierno y origen de filtraciones o anegamientos.','empresas'],['Constructoras e inmobiliarias','Para obras, entregas y postventa','Respaldo con video para la recepción de obra, la entrega y la postventa.','constructoras'],['Después de un temporal','Para quien ya tuvo daños','Vea en qué tramo falló el sistema antes de romper o de reparar.','danos-por-temporal']];
+const pq=$('#pq');pq.innerHTML=C.map((c,k)=>`<button role="tab" id="c${k}" aria-controls="pp">${c[0]}</button>`).join('');
+const cl=k=>{[...pq.children].forEach((b,j)=>{b.setAttribute('aria-selected',j==k);b.tabIndex=j==k?0:-1});const c=C[k];$('#pp').setAttribute('aria-labelledby','c'+k);$('#pp').innerHTML=`<h3>${c[1]}</h3><p>${c[2]}</p><a href="https://visioninspeccion.cl/${c[3]}.html">Ver qué revisamos en este caso</a>`};
+[...pq.children].forEach((b,k)=>b.onclick=()=>cl(k));pq.onkeydown=e=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(m){e.preventDefault();const k=(+document.activeElement.id[1]+m+3)%3;cl(k);pq.children[k].focus()}};cl(0);
+const V=[['bolsas.jpg','Bolsas','Bolsas plásticas y sedimento','Tapaban el paso del agua dentro de la tubería.'],['escombros.jpg','Escombros','Escombros y agua estancada','El material retenido no dejaba escurrir la red.'],['pelota.jpg','Pelota','Una pelota','Entró a la red y quedó retenida junto al resto.']];
+$('#mar').innerHTML=V.map(v=>`<button>${v[1]}</button>`).join('');
+const ve=k=>{const v=V[k];$('#im').src=v[0];$('#im').alt=v[2]+', captura de nuestra cámara';$('#vt').textContent=v[2];$('#vd').textContent=v[3];$('#ra').value=k;$('#ra').setAttribute('aria-valuetext',v[2]);[...$('#mar').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==k))};
+$('#ra').oninput=e=>ve(+e.target.value);[...$('#mar').children].forEach((b,k)=>b.onclick=()=>ve(k));ve(0);
+const op=(n,a)=>a.map((x,k)=>`<label><input type="radio" name="${n}" value="${x}" ${k?'':'checked'}><span>${x}</span></label>`).join('');
+$('#o1').innerHTML=op('r',['Edificio o condominio','Empresa o recinto','Obra o inmobiliaria','Otro']);$('#o2').innerHTML=op('n',['Revisión preventiva','Daños después de una lluvia','Recepción de obra o postventa','No estoy seguro']);
+$('#f').onsubmit=e=>e.preventDefault();
+$('#wa').onclick=e=>{const f=$('#f');if(!f.reportValidity())return e.preventDefault();const d=new FormData(f);e.currentTarget.href='https://wa.me/56959492372?text='+encodeURIComponent(`Hola, quiero pedir una visita técnica.\nRecinto: ${d.get('r')}\nNecesito: ${d.get('n')}\nComuna: ${d.get('c')}`)};
+}</script></body></html>
