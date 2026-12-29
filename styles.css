@@ -61,7 +61,13 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 .site-header a:focus-visible, .site-header button:focus-visible { outline: 2px solid var(--m-azul); outline-offset: 3px; }
 .site-header .container--wide { max-width: 1200px; padding-inline: 32px; }
 .brand-logo { height: 36px; width: auto; }
-@media (max-width: 860px) {
+/* Ancho intermedio (también el celular en "sitio de escritorio", 980 px): menú más junto para que respire a los lados */
+@media (min-width: 961px) and (max-width: 1120px) {
+  .site-header__nav { gap: 20px; }
+  .site-header__nav-link { font-size: 15px; }
+  .site-header .btn--primary { padding-inline: 18px; font-size: 15px; }
+}
+@media (max-width: 960px) {
   .site-header.is-open .site-header__nav { display: flex; }
   .site-header__cta { margin-left: auto; margin-right: 8px; }
   .site-header__toggle { display: block; }
@@ -76,7 +82,7 @@ main a:focus-visible { outline: 2px solid var(--c-foco, var(--m-azul)); outline-
 @media (max-width: 640px) {
   .site-header .container--wide { padding-inline: 20px; }
 }
-@media (min-width: 861px) {
+@media (min-width: 961px) {
   .site-header__nav-link { position: relative; }
   .site-header__nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; background: var(--m-azul); transform: scaleX(0); transform-origin: left center; transition: transform .2s ease; }
   .site-header__nav-link:hover::after, .site-header__nav-link[aria-current="page"]::after { transform: scaleX(1); }
