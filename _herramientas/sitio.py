@@ -23,12 +23,15 @@ TEL = "+56959492372"
 TEL_VISIBLE = "+56 9 5949 2372"
 EMAIL = "hola@visioninspeccion.cl"
 CSS_VER = "19"
-JS_VER = "14"
+JS_VER = "15"
 OG_IMG = "https://visioninspeccion.cl/assets/og-aguas-lluvias.png"  # 1200 x 630
 
-def fonts(p):
+def fonts(p, rel=""):
     """La fuente Inter está en assets/fonts/ (se carga desde styles.css). Aquí solo se precargan
-    los dos pesos del primer pantallazo: texto (400) y títulos (700)."""
+    los dos pesos del primer pantallazo: texto (400) y títulos (700).
+    La portada usa Schibsted Grotesk (un solo archivo con todos los pesos, en portada.css)."""
+    if rel == "index.html":
+        return f'<link rel="preload" href="{p}assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>'
     return (f'<link rel="preload" href="{p}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>\n'
             f'<link rel="preload" href="{p}assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>')
 
@@ -51,8 +54,8 @@ ICON_TEL = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
 NAV = [("Cómo funciona", "index.html#proceso", None),
        ("Precio", "index.html#precio", None),
        ("Blog", "blog/index.html", "blog/")]
-NAV_INICIO = [("Qué revisamos", "#servicios"), ("Cómo funciona", "#proceso"),
-              ("Caso real", "#caso"), ("Preguntas", "#faq")]
+NAV_INICIO = [("Qué revisamos", "#servicios"), ("Caso real", "#caso"),
+              ("Cómo funciona", "#proceso"), ("Preguntas", "#faq")]
 NAV_CON_FORMULARIO = [("Qué revisamos", "#deteccion"), ("Cómo funciona", "#proceso"), ("Preguntas", "#faq")]
 
 
@@ -74,12 +77,14 @@ def header(rel, has_form):
         target = href.replace("index.html#", "#") if en_pagina else p + href
         aria = ' aria-current="page"' if cur else ""
         links.append(f'      <a class="site-header__nav-link" href="{target}"{aria}>{label}</a>')
+    # La portada lleva el encabezado blanco (portada.css), con el logo de letras oscuras
+    logo = "logo-oscuro.png" if rel == "index.html" else "logo-sin-fondo.png"
     cta = "#formulario" if has_form else p + "index.html#formulario"
     return (f'<header class="site-header" data-header>\n'
             f'  <div class="site-header__inner container container--wide">\n'
             + (f'    <a class="site-header__logo" href="/" aria-label="Visión Inspección - Inicio">\n' if rel == "index.html"
                else f'    <a class="site-header__logo" href="{p}index.html">\n') +
-            f'      <img alt="Visión Inspección" class="brand-logo" src="{p}assets/logo-sin-fondo.png" width="216" height="40"/>\n'
+            f'      <img alt="Visión Inspección" class="brand-logo" src="{p}assets/{logo}" width="216" height="40"/>\n'
             f'    </a>\n'
             f'    <nav class="site-header__nav" id="mobileNav" aria-label="Navegación principal">\n'
             + "\n".join(links) + "\n"
@@ -185,12 +190,13 @@ def apply_chrome(rel):
     s = read(rel)
     p = prefix_for(rel)
     has_form = 'id="formulario"' in s
-    # la barra del navegador, del azul de la cabecera
-    s = re.sub(r'<meta content="#[0-9A-Fa-f]{6}" name="theme-color"/>', '<meta content="#0B1A2E" name="theme-color"/>', s)
+    # la barra del navegador, del color de la cabecera
+    barra = "#FFFFFF" if rel == "index.html" else "#0B1A2E"
+    s = re.sub(r'<meta content="#[0-9A-Fa-f]{6}" name="theme-color"/>', f'<meta content="{barra}" name="theme-color"/>', s)
     # fuentes y hoja de estilos
     s = re.sub(r'\n?[ \t]*<link rel="preload" href="[^"]*assets/fonts/[^"]*"[^>]*>', '', s)
     s = re.sub(r'<link href="(?:\./|\.\./)?styles\.css(?:\?v=\d+)?" rel="stylesheet"/?>',
-               fonts(p) + f'\n<link href="{p}styles.css?v={CSS_VER}" rel="stylesheet"/>', s, count=1)
+               fonts(p, rel) + f'\n<link href="{p}styles.css?v={CSS_VER}" rel="stylesheet"/>', s, count=1)
     s = re.sub(r'src="(\./|\.\./)?app\.js(\?v=\d+)?"', f'src="{p}app.js?v={JS_VER}"', s)
     # enlace para saltar al contenido (teclado y lectores de pantalla) y destino en <main>
     s = re.sub(r'\n?<a class="saltar"[^>]*>[^<]*</a>', '', s)
