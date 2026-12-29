@@ -37,12 +37,10 @@
 .p-tabs button:hover, .p-tabs [aria-selected="true"] { color: #fff; }
 .p-tabs [aria-selected="true"] { border-top-color: var(--m-falla); }
 .p-tabs button:focus-visible, .p-partes a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-.p-parte { display: grid; grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; padding-top: 36px; }
+.p-parte { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; padding-top: 36px; }
 .is-vivo .p-parte:not(.is-activa) { display: none; }
-.p-metros { font-size: clamp(64px, 8vw, 112px); font-weight: 800; line-height: .85; letter-spacing: -0.05em; color: #fff; }
-.p-metros small { margin-left: .15em; font-size: .4em; letter-spacing: 0; }
-.p-metros span { display: block; margin-top: 16px; font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: #D9C6B8; }
-.p-parte h3 { margin-bottom: 10px; font-size: 28px; color: #fff; }
+.p-parte h3 { margin-bottom: 14px; font-size: clamp(32px, 4vw, 50px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
+.p-parte h3 + p { max-width: 48ch; font-size: 19px; }
 .p-parte__k { font-weight: 700; color: #fff; }
 .p-parte li { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); font-weight: 500; color: #fff; }
 .p-partes__nota { max-width: 72ch; margin-top: 44px; font-size: 16px; color: #D9C6B8; }
@@ -87,8 +85,6 @@ main .p-partes__nota a, main .p-partes__nota a:hover { color: #fff; }
   .p-hero .p-corte { height: auto; margin-top: -8px; }
   .p-pt circle { r: 30px; }
   .p-pt text { font-size: 30px; transform: translateY(5px); }
-  .p-parte { grid-template-columns: 200px minmax(0, 1fr); }
-  .p-parte > :last-child { grid-column: 1 / -1; }
   .p-dos, .p-caso { grid-template-columns: minmax(0, 1fr); }
   .p-dos { gap: 36px; }
   .p-caso__foto { min-height: 400px; }
