@@ -22,18 +22,14 @@ WA = "56959492372"
 TEL = "+56959492372"
 TEL_VISIBLE = "+56 9 5949 2372"
 EMAIL = "hola@visioninspeccion.cl"
-CSS_VER = "19"
+CSS_VER = "20"
 JS_VER = "15"
 OG_IMG = "https://visioninspeccion.cl/assets/og-aguas-lluvias.png"  # 1200 x 630
 
-def fonts(p, rel=""):
-    """La fuente Inter está en assets/fonts/ (se carga desde styles.css). Aquí solo se precargan
-    los dos pesos del primer pantallazo: texto (400) y títulos (700).
-    La portada usa Schibsted Grotesk (un solo archivo con todos los pesos, en portada.css)."""
-    if rel == "index.html":
-        return f'<link rel="preload" href="{p}assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>'
-    return (f'<link rel="preload" href="{p}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>\n'
-            f'<link rel="preload" href="{p}assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>')
+def fonts(p):
+    """La fuente Schibsted Grotesk está en assets/fonts/ (se carga desde styles.css): un solo archivo
+    con todos los pesos, que aquí se precarga."""
+    return f'<link rel="preload" href="{p}assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>'
 
 COMUNAS = [
     ("las-condes", "Las Condes"), ("providencia", "Providencia"), ("nunoa", "Ñuñoa"),
@@ -77,14 +73,12 @@ def header(rel, has_form):
         target = href.replace("index.html#", "#") if en_pagina else p + href
         aria = ' aria-current="page"' if cur else ""
         links.append(f'      <a class="site-header__nav-link" href="{target}"{aria}>{label}</a>')
-    # La portada lleva el encabezado blanco (portada.css), con el logo de letras oscuras
-    logo = "logo-oscuro.png" if rel == "index.html" else "logo-sin-fondo.png"
     cta = "#formulario" if has_form else p + "index.html#formulario"
     return (f'<header class="site-header" data-header>\n'
             f'  <div class="site-header__inner container container--wide">\n'
             + (f'    <a class="site-header__logo" href="/" aria-label="Visión Inspección - Inicio">\n' if rel == "index.html"
                else f'    <a class="site-header__logo" href="{p}index.html">\n') +
-            f'      <img alt="Visión Inspección" class="brand-logo" src="{p}assets/{logo}" width="216" height="40"/>\n'
+            f'      <img alt="Visión Inspección" class="brand-logo" src="{p}assets/logo-oscuro.png" width="216" height="40"/>\n'
             f'    </a>\n'
             f'    <nav class="site-header__nav" id="mobileNav" aria-label="Navegación principal">\n'
             + "\n".join(links) + "\n"
@@ -191,12 +185,11 @@ def apply_chrome(rel):
     p = prefix_for(rel)
     has_form = 'id="formulario"' in s
     # la barra del navegador, del color de la cabecera
-    barra = "#FFFFFF" if rel == "index.html" else "#0B1A2E"
-    s = re.sub(r'<meta content="#[0-9A-Fa-f]{6}" name="theme-color"/>', f'<meta content="{barra}" name="theme-color"/>', s)
+    s = re.sub(r'<meta content="#[0-9A-Fa-f]{6}" name="theme-color"/>', '<meta content="#FFFFFF" name="theme-color"/>', s)
     # fuentes y hoja de estilos
     s = re.sub(r'\n?[ \t]*<link rel="preload" href="[^"]*assets/fonts/[^"]*"[^>]*>', '', s)
     s = re.sub(r'<link href="(?:\./|\.\./)?styles\.css(?:\?v=\d+)?" rel="stylesheet"/?>',
-               fonts(p, rel) + f'\n<link href="{p}styles.css?v={CSS_VER}" rel="stylesheet"/>', s, count=1)
+               fonts(p) + f'\n<link href="{p}styles.css?v={CSS_VER}" rel="stylesheet"/>', s, count=1)
     s = re.sub(r'src="(\./|\.\./)?app\.js(\?v=\d+)?"', f'src="{p}app.js?v={JS_VER}"', s)
     # enlace para saltar al contenido (teclado y lectores de pantalla) y destino en <main>
     s = re.sub(r'\n?<a class="saltar"[^>]*>[^<]*</a>', '', s)
@@ -218,8 +211,7 @@ def apply_chrome(rel):
     s = s.replace("</footer>", "</footer>\n\n" + contact_bits(msg, visita), 1)
     # sin líneas en blanco acumuladas entre la barra móvil y lo que sigue (antes crecían en cada ejecución)
     s = re.sub(r'(?s)(<nav class="sticky-mobile-bar"[^>]*>.*?</(?:a|button)>\s*</nav>)\s*', lambda m: m.group(1) + "\n\n", s, count=1)
-    # esquema de aguas lluvias y datos del equipo: la misma versión en todas las páginas
-    s = re.sub(r'(?s)(<figure class="esquema"[^>]*>\s*)<svg\b.*?</svg>', lambda m: m.group(1) + ESQUEMA_SVG, s)
+    # datos del equipo: la misma versión en todas las páginas
     s = re.sub(r'(?s)<ul class="ed-hero__datos".*?</ul>', lambda m: HERO_DATOS, s)
     s = sync_faq_schema(s)
     write(rel, s)
@@ -254,74 +246,6 @@ def sync_faq_schema(s):
 # ----------------------------------------------------------------------------------------
 # Páginas generadas: empresas, comunas y 404
 # ----------------------------------------------------------------------------------------
-def _esquema_svg():
-    """Esquema de un sistema de aguas lluvias. Se inserta en cada <figure class="esquema">."""
-    lluvia = "".join(f"M{x} {y}l-6 12" for x, y in
-                     [(40, 2), (84, 6), (128, 0), (166, 8), (262, 4), (306, 0), (350, 6), (394, 2), (438, 8)])
-    pisos = "".join(f"M70 {y}H230" for y in range(60, 330, 30))
-    ventanas = "".join(f"M{x} {y + 10}h18v9h-18z" for y in range(30, 300, 30) for x in (86, 121, 156, 191))
-    ventanas += "M86 310h18v9h-18zM191 310h18v9h-18zM136 306h28v24h-28z"
-    abrazaderas = "".join(f"M240 {y}h12" for y in (72, 132, 192, 252))
-    tierra_x = list(range(8, 233, 14)) + [284, 298] + list(range(372, 403, 14)) + list(range(446, 477, 14))
-    tierra = "".join(f"M{x} 331l-6 8" for x in tierra_x)
-
-    def num(n, x, y, r=10):
-        return f'<g class="e-num"><circle cx="{x}" cy="{y}" r="{r}"/><text x="{x}" y="{y}">{n}</text></g>'
-
-    items = [("Embudo y canaleta", 12, 432), ("Bajada", 12, 454), ("Registro", 12, 476),
-             ("Cámara decantadora", 250, 432), ("Dren", 250, 454), ("Sumidero", 250, 476)]
-    leyenda = "".join(num(i, x + 9, y - 4.5, 9) + f'<text x="{x + 26}" y="{y}">{t}</text>'
-                      for i, (t, x, y) in enumerate(items, 1))
-    return ('<svg class="esquema__svg" viewBox="0 0 480 488" role="img" aria-labelledby="esquemaT esquemaD">'
-            '<title id="esquemaT">Esquema de un sistema de aguas lluvias</title>'
-            '<desc id="esquemaD">Edificio con embudo en la cubierta, bajada con registro, cámara decantadora, dren y sumidero. '
-            'El punto representa la cámara que recorre la bajada; la marca a 14 m señala una unión abierta.</desc>'
-            '<defs>'
-            '<pattern id="eGrava" width="8" height="8" patternUnits="userSpaceOnUse"><rect class="e-fondo" width="8" height="8"/>'
-            '<circle class="e-relleno" cx="2" cy="2" r="1.1"/><circle class="e-relleno" cx="6" cy="6" r="1.1"/></pattern>'
-            '<pattern id="eSedimento" width="5" height="5" patternUnits="userSpaceOnUse">'
-            '<circle class="e-relleno" cx="2.5" cy="2.5" r="1"/></pattern>'
-            '</defs>'
-            f'<path class="e-lluvia" d="{lluvia}"/>'
-            '<rect class="e-edificio" x="70" y="30" width="160" height="300"/>'
-            f'<path class="e-pisos" d="{pisos}"/>'
-            f'<path class="e-ventanas" d="{ventanas}"/>'
-            '<path class="e-cubierta" d="M64 30H236"/>'
-            f'<path class="e-tierra" d="{tierra}"/>'
-            '<path class="e-suelo" d="M0 330H480"/>'
-            # recorrido del agua: embudo, bajada, pie de bajada y cámara decantadora
-            '<path class="e-agua" d="M222 33V40H246V316Q246 346 276 346H300"/>'
-            '<path class="e-pieza" d="M213 24h18l-6 9h-6z"/>'
-            f'<path class="e-abrazadera" d="{abrazaderas}"/>'
-            '<rect class="e-pieza" x="240" y="290" width="12" height="16" rx="1"/>'
-            '<path class="e-escala" d="M256 40h7M256 140h7M256 240h7"/>'
-            '<text class="e-escala-txt" x="267" y="44">0 m</text>'
-            '<text class="e-escala-txt" x="267" y="144">10 m</text>'
-            '<text class="e-escala-txt" x="267" y="244">20 m</text>'
-            # hallazgo: unión abierta a 14 m del embudo (10 px por metro desde y=40)
-            '<g class="e-hallazgo"><path d="M237 180h18M257 180h39"/><text x="300" y="184">Unión abierta a 14 m</text></g>'
-            '<g class="e-cam"><circle class="e-cam__halo" cx="246" cy="150" r="11"/>'
-            '<circle class="e-cam__ojo" cx="246" cy="150" r="4.5"/></g>'
-            # cámara decantadora con sedimento
-            '<rect class="e-pieza" x="300" y="336" width="54" height="58" rx="1"/>'
-            '<rect class="e-sedimento" x="301.5" y="377" width="51" height="15.5"/>'
-            '<path class="e-agua" d="M354 353H368"/>'
-            # dren en zanja de grava
-            '<rect class="e-zanja" x="366" y="340" width="108" height="26"/>'
-            '<path class="e-agua e-agua--dren" d="M368 353H472"/>'
-            # sumidero
-            '<path class="e-agua" d="M420 333V340"/>'
-            '<rect class="e-pieza" x="406" y="325" width="28" height="8" rx="1"/>'
-            '<path class="e-rejilla" d="M412 325v8M418 325v8M424 325v8M430 325v8"/>'
-            + num(1, 196, 18) + num(2, 284, 100) + num(3, 276, 298)
-            + num(4, 286, 382) + num(5, 420, 386) + num(6, 420, 306)
-            + '<g class="e-leyenda">' + leyenda + '</g>'
-            '</svg>')
-
-
-ESQUEMA_SVG = _esquema_svg()
-
-# Equipo y respaldo, al pie del inicio de la portada y de las páginas de servicio
 HERO_DATOS = ('<ul class="ed-hero__datos">\n'
               + "".join(f'      <li>{x}</li>\n' for x in ("12 años en construcción",
                                                          "Cámara HD 1080p con 30 m de cable",
@@ -330,30 +254,24 @@ HERO_DATOS = ('<ul class="ed-hero__datos">\n'
               + '    </ul>')
 
 
-def esquema_figure(caption):
-    return (f'<figure class="esquema">\n          {ESQUEMA_SVG}\n'
-            f'          <figcaption>{caption}</figcaption>\n        </figure>')
+# Dónde se detiene la cámara en el dibujo: (cable a la vista, x, y). Mismas paradas que portada.js
+PARADAS = {"bajada": (292, 828, 396), "registro": (498, 828, 602), "decantadora": (744, 698, 736), "dren": (1022, 430, 736)}
 
 
-def visor(caption):
-    """Inicio de todas las páginas de venta: el esquema dentro del visor de la cámara.
-    La barra y el pie del visor son decorativos (aria-hidden); el esquema tiene su título y descripción."""
-    return (f'<div class="ed-hero__visual ed-hero__visual--visor">\n'
-            f'      <div class="ed-hud">\n'
-            f'        <div class="ed-hud__bar" aria-hidden="true">\n'
-            f'          <span class="ed-hud__rec"><span class="ed-hud__dot"></span>REC · CAM_01</span>\n'
-            f'          <span>HD 1080p · <span class="ed-hud__depth">14.2 m</span></span>\n'
-            f'        </div>\n'
-            f'        <div class="ed-hud__visor">\n'
-            f'          <div class="ed-hud__scanline" aria-hidden="true"></div>\n'
-            f'        {esquema_figure(caption)}\n'
-            f'        </div>\n'
-            f'        <div class="ed-hud__footer" aria-hidden="true">\n'
-            f'          <span>Tecnología de videoinspección de empuje</span>\n'
-            f'          <span class="ed-hud__badge">30 m de cable</span>\n'
-            f'        </div>\n'
-            f'      </div>\n'
-            f'    </div>')
+def corte(caption, parada):
+    """Edificio en corte de la portada (lo dibuja _herramientas/corte.js), quieto y con la cámara en un punto."""
+    svg = re.search(r'(?s)<svg class="p-corte".*?</svg>', read("index.html")).group(0)
+    cable, x, y = PARADAS[parada]
+    svg = re.sub(r'viewBox="[^"]*"', 'viewBox="400 40 860 840"', svg, count=1)
+    svg = re.sub(r'(<desc[^>]*>).*?(</desc>)', lambda m: m.group(1) + caption + m.group(2), svg, count=1)
+    # sin el árbol de la izquierda (x=-120): aquí quedaría detrás del texto
+    svg, n = re.subn(r'<rect x="-125"[^>]*/>(?:<circle[^>]*/>){2}', '', svg)
+    assert n == 1, "cambió el árbol de la izquierda en corte.js"
+    svg = re.sub(r'(?s)<g class="p-pt".*?</g>', '', svg)
+    svg = re.sub(r'<path class="p-ruta"[^>]*/>', '', svg)
+    svg = svg.replace('class="p-cable"', f'class="p-cable" stroke-dasharray="{cable} 2000"')
+    svg = re.sub(r'class="p-ojo" transform="[^"]*"', f'class="p-ojo" transform="translate({x} {y})"', svg)
+    return svg
 
 
 def faq_html(items):
@@ -535,8 +453,8 @@ def ed_section(sid, title, sub, body, extra_class=""):
 </section>"""
 
 
-# Después del inicio oscuro las secciones alternan turquesa, blanco y oscuro, sin repetir color seguido.
-# Qué revisamos va en turquesa, Qué recibe en oscuro (sus dibujos son claros) y las preguntas en blanco;
+# Después del inicio las secciones alternan tierra, blanco y oscuro, sin repetir color seguido.
+# Qué revisamos va en tierra, Qué recibe en oscuro (sus dibujos son claros) y las preguntas en blanco;
 # las del medio toman el siguiente color del ciclo que no choque con sus vecinas. El pie es oscuro.
 COLOR_FIJO = {"deteccion": "banda", "servicio": "oscuro", "faq": "blanco"}
 CICLO = ("blanco", "banda", "oscuro")
@@ -616,7 +534,7 @@ def landing(rel, d):
   <meta content="1200" property="og:image:width"/>
   <meta content="630" property="og:image:height"/>
   <meta content="summary_large_image" name="twitter:card"/>
-  <meta content="#0B1A2E" name="theme-color"/>
+  <meta content="#FFFFFF" name="theme-color"/>
   <link href="{p}assets/solo-icono.png" rel="icon" type="image/png"/>
   <link href="{p}assets/solo-icono.png" rel="apple-touch-icon"/>
   <link href="{p}styles.css?v={CSS_VER}" rel="stylesheet"/>
@@ -640,10 +558,12 @@ def landing(rel, d):
       </div>
       <p class="ed-hero__note"><strong>Visita técnica: $35.000</strong>, que se descuenta completo del valor de la inspección si la contrata.</p>
     </div>
-    {visor(d["caption"])}
+    {corte(d["caption"], d.get("parada", "bajada"))}
   </div>
-  <div class="ed-wrap">
+  <div class="ed-hero__suelo">
+    <div class="ed-wrap">
     {HERO_DATOS}
+    </div>
   </div>
 </section>
 
@@ -666,7 +586,7 @@ EMPRESAS = dict(
     tag="Para administradores de edificios y condominios",
     h1="Aguas lluvias revisadas por dentro", h1_accent="para edificios y condominios.",
     hero_desc=["Revisamos con cámara las bajadas, los drenes, las cámaras decantadoras y los sumideros del edificio. Le entregamos un informe con fotos y video que puede presentar al comité o a la asamblea."],
-    caption="Esquema de un sistema de aguas lluvias: los puntos que revisamos en un edificio.",
+    caption="Edificio en corte con su red de aguas lluvias: los puntos que revisamos en un edificio.",
     msg=MSG["empresas.html"],
     revisamos_titulo="Qué revisamos en un edificio",
     recorrido=True,
@@ -698,7 +618,8 @@ DANOS = dict(
     tag="Para administraciones, comités y empresas",
     h1="Después de un temporal,", h1_accent="vea en qué punto falló el sistema.",
     hero_desc=["Revisamos con cámara bajadas, drenes y sumideros para encontrar el tramo donde empezó el problema. El informe trae fotos, video y la ubicación de cada hallazgo, elaborado por un ingeniero en construcción, para decidir qué reparar."],
-    caption="Esquema de un sistema de aguas lluvias: los puntos que revisamos después de un temporal.",
+    caption="Edificio en corte con su red de aguas lluvias: los puntos que revisamos después de un temporal.",
+    parada="dren",
     revisamos_titulo="Dónde suele empezar el daño",
     recorrido=True,
     revisamos_sub="Lo que más vemos cuando el agua de una lluvia fuerte termina dentro del edificio.",
@@ -736,7 +657,8 @@ CONSTRUCTORAS = dict(
                       ensure_ascii=False, indent=2),
     h1_full="Aguas lluvias documentadas antes, durante y después de la obra",
     hero_desc=["Revisamos con cámara bajadas, drenes, cámaras decantadoras y sumideros, y entregamos un informe técnico con video para la recepción de obra, el respaldo ante propietarios y la gestión de postventa."],
-    caption="Esquema de un sistema de aguas lluvias: los puntos que conviene revisar antes de la entrega.",
+    caption="Edificio en corte con su red de aguas lluvias: los puntos que conviene revisar antes de la entrega.",
+    parada="decantadora",
     revisamos_titulo="¿Por qué revisar las aguas lluvias de una obra?",
     intro="Una bajada embutida o un dren bajo el relleno son de los sistemas más caros de reparar cuando el edificio ya está terminado. Documentar su estado en cada etapa protege a la empresa y reduce los reclamos después del primer invierno.",
     revisamos=[("Recepción de obra", "Documente el estado de bajadas, drenes y sumideros antes de la recepción. El informe visual complementa la carpeta técnica y deja registro del estado real del sistema al momento de la entrega."),
@@ -817,7 +739,7 @@ def comuna_data(slug, name):
         tag=f"Aguas lluvias en {name}",
         h1_full=f"Videoinspección de aguas lluvias en {name}, con cámara y sin romper",
         hero_desc=[p1, p2],
-        caption="Esquema de un sistema de aguas lluvias: los puntos que revisamos con la cámara.",
+        caption="Edificio en corte con su red de aguas lluvias: los puntos que revisamos con la cámara.",
         msg=f"Hola, quiero pedir una visita técnica para revisar las aguas lluvias en {name}.",
         revisamos_titulo="Qué detectamos",
         revisamos_sub="Lo que aparece cuando se miran bajadas y drenes por dentro.",
@@ -847,7 +769,7 @@ def page_404():
   <title>Página no encontrada | Visión Inspección</title>
   <base href="/"/>
   <meta content="noindex,follow" name="robots"/>
-  <meta content="#0B1A2E" name="theme-color"/>
+  <meta content="#FFFFFF" name="theme-color"/>
   <link href="./assets/solo-icono.png" rel="icon" type="image/png"/>
   <link href="./styles.css?v=''' + CSS_VER + '''" rel="stylesheet"/>
 </head>
