@@ -226,7 +226,7 @@ function bindLeadForm() {
     if (nec === "No estoy seguro") lines.push("", "Puedo enviarles fotos por aquí.");
     if (nec === "Otra red o caso especial") lines.push("", "Quisiera evaluar la factibilidad técnica y cotización para este requerimiento.");
     if (nec !== "Otra red o caso especial") {
-      lines.push("", "Entiendo que la visita técnica cuesta $35.000 y que se descuenta si contrato la inspección. Quedo atento/a para coordinarla.");
+      lines.push("", "Entiendo que la visita técnica cuesta $35.000, que incluye un preinforme con la cotización y que se descuenta si contrato la inspección. Quedo atento/a para coordinarla.");
     }
     return lines.join("\n");
   }
