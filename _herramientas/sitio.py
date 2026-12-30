@@ -26,6 +26,14 @@ CSS_VER = "21"
 JS_VER = "16"
 OG_IMG = "https://visioninspeccion.cl/assets/og-aguas-lluvias.png"  # 1200 x 630
 
+def iconos(p):
+    """El .ico va en la raíz (los navegadores lo buscan ahí); el .svg es el logo simplificado para que se lea en pequeño."""
+    return (f'\n  <link href="{p}favicon.ico" rel="icon" sizes="48x48"/>'
+            f'\n  <link href="{p}assets/favicon.svg" rel="icon" type="image/svg+xml" sizes="any"/>'
+            f'\n  <link href="{p}assets/icono-192.png" rel="icon" type="image/png" sizes="192x192"/>'
+            f'\n  <link href="{p}assets/icono-celular.png" rel="apple-touch-icon"/>')
+
+
 def fonts(p):
     """La fuente Schibsted Grotesk está en assets/fonts/ (se carga desde styles.css): un solo archivo
     con todos los pesos, que aquí se precarga."""
@@ -186,6 +194,9 @@ def apply_chrome(rel):
     has_form = 'id="formulario"' in s
     # la barra del navegador, del color de la cabecera
     s = re.sub(r'<meta content="#[0-9A-Fa-f]{6}" name="theme-color"/>', '<meta content="#FFFFFF" name="theme-color"/>', s)
+    # ícono de la pestaña y del celular: el mismo bloque en todas las páginas
+    s = re.sub(r'\n?[ \t]*<link href="[^"]*" rel="(?:icon|apple-touch-icon)"[^>]*>', '', s)
+    s = re.sub(r'\s*</head>', lambda m: iconos(p) + "\n</head>", s, count=1)
     # fuentes y hoja de estilos
     s = re.sub(r'\n?[ \t]*<link rel="preload" href="[^"]*assets/fonts/[^"]*"[^>]*>', '', s)
     s = re.sub(r'<link href="(?:\./|\.\./)?styles\.css(?:\?v=\d+)?" rel="stylesheet"/?>',
