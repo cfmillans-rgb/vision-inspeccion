@@ -22,7 +22,7 @@ WA = "56959492372"
 TEL = "+56959492372"
 TEL_VISIBLE = "+56 9 5949 2372"
 EMAIL = "hola@visioninspeccion.cl"
-CSS_VER = "21"
+CSS_VER = "22"
 JS_VER = "17"
 OG_IMG = "https://visioninspeccion.cl/assets/og-aguas-lluvias.png"  # 1200 x 630
 
@@ -151,7 +151,7 @@ def footer(rel):
 
 
 def contact_bits(msg, visita):
-    """Botón flotante de WhatsApp (escritorio) y barra del celular: llamar o pedir la visita en el formulario."""
+    """Botón flotante de WhatsApp (escritorio) y barra del celular: llamar, WhatsApp o pedir la visita en el formulario."""
     return f'''<div class="floating-whatsapp">
   <button class="btn btn--primary floating-whatsapp__btn" type="button" data-whatsapp data-placement="floating" data-message="{msg}">
     {ICON_WA} Escribir por WhatsApp
@@ -162,6 +162,9 @@ def contact_bits(msg, visita):
   <a href="tel:{TEL}" class="sticky-mobile-bar__btn sticky-mobile-bar__btn--call" data-call data-placement="sticky_bar">
     {ICON_TEL} Llamar
   </a>
+  <button type="button" class="sticky-mobile-bar__btn sticky-mobile-bar__btn--whatsapp" data-whatsapp data-placement="sticky_bar" data-message="{msg}">
+    {ICON_WA} WhatsApp
+  </button>
   <a href="{visita}" class="sticky-mobile-bar__btn sticky-mobile-bar__btn--visita" data-placement="sticky_bar">
     {ICON_VISITA} Pedir visita
   </a>

@@ -549,7 +549,7 @@ main .vf-sec__head a, main .vf-sec__head a:hover { color: #fff; }
 }
 
 /* ---------- Botón flotante y barra móvil ---------- */
-.sticky-mobile-bar__btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s; font-family: var(--font-body); }
+.sticky-mobile-bar__btn { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 16px 6px; font-size: 15px; font-weight: 600; line-height: 1.6; white-space: nowrap; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s; font-family: var(--font-body); }
 .sticky-mobile-bar__btn svg { flex-shrink: 0; }
 .floating-whatsapp__btn { border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; background: var(--m-tinta); color: #fff; box-shadow: 0 2px 10px rgba(11, 26, 46, 0.28); }
 .floating-whatsapp__btn:hover { background: var(--m-tinta-clara); box-shadow: 0 2px 10px rgba(11, 26, 46, 0.28); }
@@ -558,6 +558,8 @@ body:has(.ed-sec--oscuro, .ed-sec--banda) .floating-whatsapp__btn:hover { backgr
 .sticky-mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 998; padding: 0; background: var(--m-tinta); border-top: 1px solid var(--m-linea-azul); }
 .sticky-mobile-bar__btn--call { background: var(--m-tinta); color: #fff; }
 .sticky-mobile-bar__btn--call:hover { background: var(--m-tinta-clara); }
+.sticky-mobile-bar__btn--whatsapp { background: var(--m-verde); color: #fff; }
+.sticky-mobile-bar__btn--whatsapp:hover { background: #166533; }
 .sticky-mobile-bar__btn--visita { background: var(--m-azul); color: #fff; }
 .sticky-mobile-bar__btn--visita:hover { background: var(--m-azul-osc); }
 .floating-whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 1000; transition: opacity .2s ease, visibility .2s ease; }
