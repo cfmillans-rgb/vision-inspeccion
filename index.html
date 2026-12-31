@@ -20,7 +20,7 @@
   <meta content="#FFFFFF" name="theme-color"/>
 <link rel="preload" href="./assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link href="./styles.css?v=22" rel="stylesheet"/>
-<link href="./portada.css?v=4" rel="stylesheet"/>
+<link href="./portada.css?v=5" rel="stylesheet"/>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -258,17 +258,23 @@
 
 <section class="p-sec p-caso" id="caso" aria-labelledby="caso-t">
   <div class="p-wrap p-dos">
-    <h2 id="caso-t">Rebalsaba en cada temporal. Esto había adentro.</h2>
     <div>
+      <h2 id="caso-t">Rebalsaba en cada temporal. Esto había adentro.</h2>
       <div class="p-caso__texto">
         <div><h3>Problema</h3><p>El agua escurría muy lento y rebalsaba las cámaras del patio.</p></div>
         <div><h3>Hallazgo</h3><p>Bolsas plásticas, escombros y una pelota retenidos en el tramo horizontal, que frenaban el paso del agua. Lo vimos sin romper nada.</p></div>
       </div>
-      <div class="p-caso__fotos">
-        <figure><img src="./assets/casos/bolsas-480.webp" alt="" width="480" height="224" loading="lazy"><figcaption>Bolsas y sedimento</figcaption></figure>
-        <figure><img src="./assets/casos/escombros-480.webp" alt="" width="480" height="224" loading="lazy"><figcaption>Escombros</figcaption></figure>
-        <figure><img src="./assets/casos/pelota-480.webp" alt="" width="480" height="224" loading="lazy"><figcaption>Pelota atrapada</figcaption></figure>
+    </div>
+    <div class="p-fotos" data-fotos>
+      <div class="p-fotos__visor">
+        <div class="p-fotos__rueda" tabindex="0" role="group" aria-label="Fotos del caso">
+          <figure><img src="./assets/casos/pelota-1024.webp" srcset="./assets/casos/pelota-480.webp 480w, ./assets/casos/pelota-800.webp 800w, ./assets/casos/pelota-1024.webp 1024w" sizes="(max-width: 1080px) 134vw, 800px" alt="Pelota amarilla atrapada dentro de la tubería" width="1024" height="478" loading="lazy" class="p-foto--pelota"><figcaption>Pelota atrapada</figcaption></figure>
+          <figure><img src="./assets/casos/bolsas-1024.webp" srcset="./assets/casos/bolsas-480.webp 480w, ./assets/casos/bolsas-800.webp 800w, ./assets/casos/bolsas-1024.webp 1024w" sizes="(max-width: 1080px) 134vw, 800px" alt="Bolsas plásticas y sedimento dentro de la tubería" width="1024" height="478" loading="lazy" class="p-foto--bolsas"><figcaption>Bolsas y sedimento</figcaption></figure>
+          <figure><img src="./assets/casos/escombros-1024.webp" srcset="./assets/casos/escombros-480.webp 480w, ./assets/casos/escombros-800.webp 800w, ./assets/casos/escombros-1024.webp 1024w" sizes="(max-width: 1080px) 134vw, 800px" alt="Escombros y bolsas dentro de la tubería" width="1024" height="478" loading="lazy" class="p-foto--escombros"><figcaption>Escombros</figcaption></figure>
+        </div>
+        <button type="button" class="p-fotos__pausa" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path class="p-fotos__i-pausa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p-fotos__i-sigue" d="M8 5l11 7-11 7z"/></svg><span>Pausar</span></button>
       </div>
+      <div class="p-fotos__nombres"></div>
     </div>
   </div>
 </section>
@@ -520,6 +526,6 @@
 </nav>
 
 <script src="./app.js?v=17"></script>
-<script src="./portada.js?v=2"></script>
+<script src="./portada.js?v=3"></script>
 </body>
 </html>

@@ -58,10 +58,35 @@ main .p-partes__nota a, main .p-partes__nota a:hover { color: #fff; }
 .p-caso { background: var(--m-tinta); color: #CFDAEA; }
 .p-caso h2, .p-caso h3 { color: #fff; }
 .p-caso h3 { margin-bottom: 4px; font-size: 22px; }
-.p-caso__texto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
-.p-caso__fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
-.p-caso__fotos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.p-caso__fotos figcaption { margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.p-caso .p-dos { align-items: center; }
+.p-caso h2 { font-size: clamp(32px, 3.6vw, 46px); }
+.p-caso__texto { display: grid; gap: 24px 40px; margin-top: 32px; }
+/* Las fotos del caso rotan solas (portada.js). En pantallas anchas se funden una sobre otra;
+   en angostas se deslizan con el dedo. Sin JavaScript quedan en fila, con su pie. */
+.p-fotos { min-width: 0; }
+.p-fotos__visor { position: relative; }
+.p-fotos__rueda { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.p-fotos__rueda::-webkit-scrollbar { display: none; }
+.p-fotos__rueda:focus-visible, .p-fotos button:focus-visible { outline: 3px solid var(--m-cano); outline-offset: 3px; }
+.p-fotos figure { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.p-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 17 / 10; object-fit: cover; background: var(--m-hueco); }
+.p-foto--pelota { object-position: 36% 50%; }
+.p-foto--bolsas, .p-foto--escombros { object-position: 60% 50%; }
+.p-fotos figcaption { margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.p-fotos.is-vivo figcaption { display: none; }
+.p-fotos button { border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.p-fotos__nombres { display: flex; gap: 12px; margin-top: 14px; padding-right: 96px; }
+.p-fotos__nombres button { flex: 1 1 0; display: grid; align-content: start; min-height: 46px; padding-top: 12px; border-top: 4px solid rgba(255, 255, 255, 0.22); font-size: 16px; line-height: 1.3; transition: border-color .3s ease; }
+.p-fotos__nombres [aria-current="true"] { border-top-color: var(--m-falla); color: #fff; }
+.p-fotos__pausa { position: absolute; top: 100%; left: calc(100% - 84px); width: 84px; min-height: 46px; margin-top: 14px; padding-top: 16px; font-size: 16px; line-height: 1.3; }
+.p-fotos .p-fotos__pausa { color: var(--m-cano); text-align: right; }
+.p-fotos__pausa svg, .p-fotos__i-sigue, .is-quieto .p-fotos__i-pausa { display: none; }
+.is-quieto .p-fotos__i-sigue { display: inline; }
+@media (min-width: 1081px) {
+  .p-fotos.is-vivo .p-fotos__rueda { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  .p-fotos.is-vivo figure { grid-area: 1 / 1; opacity: 0; transition: opacity .8s ease; }
+  .p-fotos.is-vivo .is-activa { opacity: 1; }
+}
 
 /* ---------- Proceso ---------- */
 .p-proceso { overflow: hidden; }
@@ -81,9 +106,18 @@ main .p-partes__nota a, main .p-partes__nota a:hover { color: #fff; }
   .p-pt text { font-size: 30px; transform: translateY(5px); }
   .p-dos { grid-template-columns: minmax(0, 1fr); }
   .p-dos { gap: 36px; }
+  .p-caso__texto { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
+  .p-fotos img { aspect-ratio: 2 / 1; }
 }
 @media (max-width: 700px) {
   .p-caso__texto { grid-template-columns: minmax(0, 1fr); }
+  .p-fotos img { aspect-ratio: 16 / 10; }
+  .p-fotos__nombres { gap: 10px; margin-top: 12px; padding-right: 0; }
+  .p-fotos__nombres button { min-height: 56px; padding-top: 10px; font-size: 15px; }
+  .p-fotos .p-fotos__pausa { top: calc(100% - 52px); left: calc(100% - 52px); display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; border-radius: 50%; background: rgba(3, 7, 14, 0.62); color: #fff; }
+  .p-fotos .p-fotos__pausa[hidden] { display: none; }
+  .p-fotos__pausa svg { display: block; }
+  .p-fotos__pausa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .p-wrap, .p-hero__capa { width: calc(100% - 40px); }
   .p-sec { padding: 68px 0; }
   .is-vivo .p-tabs { display: flex; margin-right: -20px; overflow-x: auto; }
@@ -98,5 +132,5 @@ main .p-partes__nota a, main .p-partes__nota a:hover { color: #fff; }
   .p-tubo li::before { top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .p-fila__flecha { transition: none; }
+  .p-fila__flecha, .p-fotos.is-vivo figure, .p-fotos__nombres button { transition: none; }
 }
